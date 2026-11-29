@@ -107,6 +107,11 @@
       if (locItem && sections.contact.location) {
         locItem.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>${escapeHtml(sections.contact.location)}`;
       }
+
+      const instaLink = document.querySelector('.contacts a[href*="instagram"]');
+      if (instaLink && (sections.contact.instagramUrl || sections.dj?.instagram)) {
+        instaLink.href = sections.contact.instagramUrl || sections.dj.instagram;
+      }
     }
   }
 
