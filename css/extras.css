@@ -1308,7 +1308,6 @@ details[open] > summary.btn-more::after {
   border: none;
   margin: 0;
   padding: 0;
-  height: 24px;
   cursor: pointer;
   color: #f3c34c;
   font-size: .95rem;
@@ -1318,25 +1317,29 @@ details[open] > summary.btn-more::after {
   font-family: inherit;
   transition: color .2s ease;
   line-height: 1;
-  vertical-align: middle;
+}
+.founder-btn span {
+  display: inline-block;
+  line-height: 1;
+}
+.founder-arrow {
+  width: 9px;
+  height: 5px;
+  flex: none;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  transition: transform .25s ease, color .2s ease;
+  transform-origin: center;
 }
 .founder-btn:hover {
   color: #ffffff;
 }
-.founder-btn .arrow {
-  display: inline-block;
-  color: #f3c34c;
-  font-size: .85rem;
-  line-height: 1;
-  transition: transform .25s ease, color .2s ease;
-  transform-origin: center;
-}
 .founder-btn.is-active {
   color: #ffffff;
 }
-.founder-btn.is-active .arrow {
+.founder-btn.is-active .founder-arrow {
   transform: rotate(180deg);
-  color: #ffffff;
 }
 .founder-social {
   display: inline-flex;
@@ -1344,20 +1347,17 @@ details[open] > summary.btn-more::after {
   justify-content: center;
   margin: 0;
   padding: 0;
-  height: 24px;
-  width: 24px;
   border: none;
   background: transparent;
   color: #f3c34c;
   text-decoration: none;
   line-height: 1;
-  vertical-align: middle;
-  transition: transform .2s ease, color .2s ease;
+  transition: color .2s ease, transform .2s ease;
 }
 .founder-social .ico {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 17px;
+  height: 17px;
   margin: 0 !important;
   padding: 0 !important;
   border: none !important;
@@ -1367,9 +1367,6 @@ details[open] > summary.btn-more::after {
   transition: fill .2s ease;
 }
 .founder-social:hover {
-  background: transparent;
-  border: none;
-  box-shadow: none;
   transform: translateY(-1px);
 }
 .founder-social:hover .ico {
@@ -1802,13 +1799,26 @@ details[open] > summary.btn-more::after {
   height: 1.7rem;
   margin: 0;
   stroke: #f3c34c;
+  color: #f3c34c;
   fill: none;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: stroke .2s ease, fill .2s ease, color .2s ease;
 }
 .contacts a[href*="instagram"] .ico {
   fill: #f3c34c !important;
+  color: #f3c34c !important;
+  stroke: none !important;
+}
+/* On hover: letters turn gold, icons turn white */
+.contacts a:hover .ico {
+  stroke: #ffffff;
+  color: #ffffff;
+}
+.contacts a[href*="instagram"]:hover .ico {
+  fill: #ffffff !important;
+  color: #ffffff !important;
   stroke: none !important;
 }
 
