@@ -1274,6 +1274,9 @@
     siteData.sections.contact.phoneUrl = 'tel:' + siteData.sections.contact.phone.replace(/\s+/g, '');
     siteData.sections.contact.email = document.getElementById('secContactEmail').value.trim();
     siteData.sections.contact.location = document.getElementById('secContactLocation').value.trim();
+    if (siteData.sections.dj.instagram) {
+      siteData.sections.contact.instagramUrl = siteData.sections.dj.instagram;
+    }
 
     saveLocalData();
     showToast('✓ Тексты секций сохранены локально!');
