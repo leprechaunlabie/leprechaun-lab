@@ -1345,6 +1345,10 @@ details[open] > summary.btn-more::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
   margin: 0;
   padding: 0;
   border: none;
@@ -1352,21 +1356,25 @@ details[open] > summary.btn-more::after {
   color: #f3c34c;
   text-decoration: none;
   line-height: 1;
-  transition: color .2s ease, transform .2s ease;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color .2s ease, transform .2s ease, background .2s ease;
 }
 .founder-social .ico {
   display: block;
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   margin: 0 !important;
   padding: 0 !important;
   border: none !important;
   fill: #f3c34c !important;
   stroke: none !important;
   filter: none !important;
+  pointer-events: none;
   transition: fill .2s ease;
 }
 .founder-social:hover {
+  background: rgba(243, 195, 76, 0.1);
   transform: translateY(-1px);
 }
 .founder-social:hover .ico {

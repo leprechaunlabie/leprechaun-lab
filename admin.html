@@ -751,7 +751,7 @@
     </div>
     <div class="form-group">
       <label for="ghRepo">Репозиторий</label>
-      <input type="text" id="ghRepo" class="form-control" value="Alexandr-Styopin/leprechaun-lab">
+      <input type="text" id="ghRepo" class="form-control" value="leprechaunlabie/leprechaun-lab">
     </div>
     <div class="form-group">
       <label for="ghBranch">Ветка</label>
@@ -1292,10 +1292,21 @@
     showToast('Файл content.json скачан.');
   });
 
+  function getDefaultGhRepo() {
+    const host = window.location.hostname;
+    if (host.endsWith('.github.io')) {
+      const owner = host.replace('.github.io', '');
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      const repoName = (parts.length > 0 && !parts[0].includes('.')) ? parts[0] : `${owner}.github.io`;
+      return `${owner}/${repoName}`;
+    }
+    return 'leprechaunlabie/leprechaun-lab';
+  }
+
   // GitHub Settings Modal
   document.getElementById('btnGithubSettings').addEventListener('click', () => {
     document.getElementById('ghToken').value = localStorage.getItem(GH_TOKEN_KEY) || '';
-    document.getElementById('ghRepo').value = localStorage.getItem(GH_REPO_KEY) || 'Alexandr-Styopin/leprechaun-lab';
+    document.getElementById('ghRepo').value = localStorage.getItem(GH_REPO_KEY) || getDefaultGhRepo();
     document.getElementById('ghBranch').value = localStorage.getItem(GH_BRANCH_KEY) || 'main';
     openModal('githubModal');
   });
@@ -1318,7 +1329,7 @@
   // Direct GitHub API Commit
   document.getElementById('btnPublishGithub').addEventListener('click', async () => {
     const token = localStorage.getItem(GH_TOKEN_KEY);
-    const repo = localStorage.getItem(GH_REPO_KEY) || 'Alexandr-Styopin/leprechaun-lab';
+    const repo = localStorage.getItem(GH_REPO_KEY) || getDefaultGhRepo();
     const branch = localStorage.getItem(GH_BRANCH_KEY) || 'main';
     const path = 'data/content.json';
 
