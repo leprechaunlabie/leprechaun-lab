@@ -608,165 +608,242 @@ main h2:not(.sr-only) {
   flex-wrap: wrap;
 }
 
-/* Sponsor Card Styling (Harmonized with Artist Community) */
+/* Sponsor Card Styling — "Monolith Showcase" */
 .sponsor-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 1.6rem 1.2rem 1.4rem;
-  border: 1px solid rgba(243, 195, 76, .4);
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(243, 195, 76, .06), rgba(10, 10, 11, .8) 60%);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
-  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease, transform .25s ease;
+  border: 1px solid rgba(243, 195, 76, .28);
+  border-radius: 16px;
+  background: #11100e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .55);
+  overflow: hidden;
+  transition: border-color .28s ease, box-shadow .28s ease, transform .28s ease;
   box-sizing: border-box;
   height: 100%;
   width: 100%;
   max-width: 100%;
-  position: relative;
+  text-align: left;
 }
 .sponsor-card:hover {
-  border-color: rgba(243, 195, 76, .85);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .55), 0 0 18px rgba(243, 195, 76, .2);
-  background: linear-gradient(135deg, rgba(243, 195, 76, .12), rgba(16, 15, 12, .9) 60%);
-  transform: translateY(-2px);
+  border-color: rgba(243, 195, 76, .8);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .72), 0 0 20px rgba(243, 195, 76, .16);
+  transform: translateY(-4px);
 }
-.sponsor-card__badge-row {
+.sponsor-card--placeholder {
+  border-style: dashed;
+  border-color: rgba(243, 195, 76, .3);
+  background: rgba(16, 15, 12, .75);
+}
+.sponsor-card--placeholder:hover {
+  border-color: rgba(243, 195, 76, .68);
+}
+.sponsor-card__stage {
+  position: relative;
+  height: 152px;
+  padding: 2.2rem 1.25rem 1.1rem;
+  background: radial-gradient(circle at 50% 48%, rgba(243, 195, 76, .16), rgba(10, 10, 11, .98) 72%);
+  border-bottom: 1px solid rgba(243, 195, 76, .14);
   display: flex;
   align-items: center;
-  gap: .45rem;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
   justify-content: center;
-  min-height: 1.8rem;
+  box-sizing: border-box;
+}
+.sponsor-card--placeholder .sponsor-card__stage {
+  background: radial-gradient(circle at 50% 48%, rgba(243, 195, 76, .06), rgba(10, 10, 11, .92) 72%);
+  flex-direction: column;
+  gap: .5rem;
+}
+.sponsor-card__stage-badges {
+  position: absolute;
+  top: .75rem;
+  left: .85rem;
+  right: .85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  pointer-events: none;
 }
 .sponsor-card .sponsor-badge {
-  font-size: .72rem;
-  padding: .25rem .65rem;
+  font-size: .66rem;
+  padding: .22rem .6rem;
   border-radius: 999px;
-  border: 1px solid rgba(243, 195, 76, .6);
+  border: 1px solid rgba(243, 195, 76, .5);
   background: rgba(243, 195, 76, .12);
   color: #f6cf5d;
   font-weight: 700;
-  letter-spacing: .05em;
+  letter-spacing: .06em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .sponsor-card .sponsor-badge--slot {
-  border-color: rgba(243, 195, 76, .35);
+  border-color: rgba(243, 195, 76, .3);
   background: rgba(243, 195, 76, .05);
   color: #c7b272;
 }
 .sponsor-card .sponsor-stars {
-  font-size: .72rem;
-  padding: .25rem .65rem;
+  font-size: .66rem;
+  padding: .22rem .55rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .15);
+  border: 1px solid rgba(255, 255, 255, .14);
   background: rgba(255, 255, 255, .05);
   color: #e5dfd3;
   font-weight: 600;
+  white-space: nowrap;
 }
-.sponsor-card__avatar-wrap {
-  width: 5.5rem;
-  height: 5.5rem;
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-.sponsor-card__avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
+.sponsor-card__logo {
+  max-width: 112px;
+  max-height: 92px;
+  width: auto;
+  height: auto;
   object-fit: contain;
   display: block;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .5);
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .65));
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
 }
-.sponsor-card__avatar-placeholder {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(243, 195, 76, .55);
-  background: rgba(243, 195, 76, .05);
+.sponsor-card:hover .sponsor-card__logo {
+  transform: scale(1.06);
+}
+.sponsor-card__placeholder-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .45rem;
+  color: rgba(243, 195, 76, .7);
+}
+.sponsor-card__placeholder-icon .ico {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  opacity: .8;
+}
+.sponsor-card__placeholder-caption {
+  font-size: .7rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #9c9689;
+  font-weight: 600;
+}
+.sponsor-card__footer {
+  padding: 1.05rem 1.2rem 1.15rem;
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  box-shadow: inset 0 0 12px rgba(243, 195, 76, .08);
+  justify-content: space-between;
+  gap: .85rem;
+  background: rgba(17, 15, 12, .96);
+  flex: 1;
 }
-.sponsor-card__avatar-placeholder .ico {
-  width: 2.2rem;
-  height: 2.2rem;
-  opacity: .85;
+.sponsor-card__meta {
+  min-width: 0;
+  flex: 1;
 }
 .sponsor-card__name {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #ffffff;
-  margin: 0 0 .4rem;
-  line-height: 1.3;
+  margin: 0 0 .2rem;
+  line-height: 1.25;
 }
 .sponsor-card__tag {
-  color: #f6cf5d;
-  font-size: .84rem;
-  font-weight: 600;
-  margin: 0 0 .35rem;
+  color: #a8a296;
+  font-size: .8rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .sponsor-card__role {
-  color: #a8a296;
-  font-size: .82rem;
-  line-height: 1.4;
-  margin: 0 0 1.25rem;
-  min-height: 2.3rem;
+  color: #d8b96a;
+  font-size: .75rem;
+  line-height: 1.35;
+  margin: .28rem 0 0;
 }
-.sponsor-card__actions {
-  margin-top: auto;
-  width: 100%;
-  display: flex;
+.sponsor-card__action {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 195, 76, .5);
+  background: rgba(243, 195, 76, .06);
+  color: #f3c34c;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
 }
-.sponsor-card__actions .btn {
-  width: 100%;
-  max-width: 11rem;
-  text-align: center;
-  justify-content: center;
+.sponsor-card__action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.sponsor-card:hover .sponsor-card__action {
+  background: #f3c34c;
+  border-color: #f3c34c;
+  color: #120f07;
+  transform: scale(1.06);
 }
 
-/* Mobile fine-tuning for sponsors */
+/* Mobile fine-tuning for sponsors (Monolith Showcase) */
 @media (max-width: 47.99rem) {
   .sponsors-slide {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .65rem;
+    gap: .7rem;
   }
   .sponsors-slide--single .sponsor-card {
-    width: calc(50% - 0.325rem);
-    max-width: 13rem;
+    width: calc(50% - 0.35rem);
+    max-width: 14rem;
   }
   .sponsor-card {
-    padding: 1.1rem .65rem .95rem;
-    border-radius: 12px;
+    border-radius: 14px;
   }
-  .sponsor-card__avatar-wrap {
-    width: 4.2rem;
-    height: 4.2rem;
-    margin-bottom: .65rem;
+  .sponsor-card__stage {
+    height: 118px;
+    padding: 1.85rem .65rem .75rem;
+  }
+  .sponsor-card__stage-badges {
+    top: .5rem;
+    left: .55rem;
+    right: .55rem;
+  }
+  .sponsor-card .sponsor-badge {
+    font-size: .56rem;
+    padding: .16rem .46rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sponsor-card .sponsor-stars {
+    display: none;
+  }
+  .sponsor-card__logo {
+    max-width: 78px;
+    max-height: 68px;
+  }
+  .sponsor-card__footer {
+    padding: .75rem .7rem .85rem;
+    gap: .5rem;
+    align-items: flex-end;
   }
   .sponsor-card__name {
     font-size: .84rem;
-    min-height: 2.3rem;
   }
   .sponsor-card__tag {
-    font-size: .75rem;
+    font-size: .71rem;
   }
   .sponsor-card__role {
-    font-size: .74rem;
-    min-height: 2.6rem;
-    margin-bottom: .85rem;
+    display: none;
   }
-  .sponsor-card__actions .btn {
-    font-size: .78rem;
-    padding: .4rem .65rem;
+  .sponsor-card__action {
+    width: 30px;
+    height: 30px;
+    font-size: .9rem;
   }
 }
 
@@ -1573,186 +1650,208 @@ details[open] > summary.btn-more::after {
   flex-wrap: wrap;
 }
 
-@media (max-width: 47.99rem) {
-  .community-slide {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .65rem;
-  }
-  .community-slide--single .artist-card {
-    width: calc(50% - 0.325rem);
-    max-width: 13rem;
-  }
-  .community-slide .artist-card {
-    width: 100%;
-    max-width: 100%;
-    padding: 1.1rem .65rem .95rem;
-    border-radius: 12px;
-  }
-  .community-slide .artist-card__avatar-wrap {
-    width: 4.2rem;
-    height: 4.2rem;
-    margin-bottom: .65rem;
-  }
-  .community-slide .artist-card__name {
-    font-size: .84rem;
-    letter-spacing: .03em;
-    min-height: 2.3rem;
-    line-height: 1.2;
-  }
-  .community-slide .artist-card__socials {
-    padding-top: .6rem;
-    min-height: 2rem;
-  }
-  .community-slide .artist-card__status {
-    padding-top: .6rem;
-    font-size: .75rem;
-    min-height: 2rem;
-  }
-  .community-slide .social {
-    width: 1.95rem;
-    height: 1.95rem;
-  }
-  .community-slide .social .ico {
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-}
+/* Artist Community Cards — "Vinyl & Backstage Portrait" */
 .artist-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 1.6rem 1.2rem;
-  border: 1px solid rgba(243, 195, 76, .4);
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(243, 195, 76, .06), rgba(10, 10, 11, .8) 60%);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
-  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(243, 195, 76, .32);
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 34%, rgba(243, 195, 76, .16), #12100d 55%, #09090b 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .58);
+  overflow: hidden;
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
   box-sizing: border-box;
-  height: 100%;
   width: 100%;
   max-width: 100%;
 }
 .artist-card:hover {
-  border-color: rgba(243, 195, 76, .85);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, .55), 0 0 16px rgba(243, 195, 76, .18);
-  background: linear-gradient(135deg, rgba(243, 195, 76, .1), rgba(16, 15, 12, .88) 60%);
+  border-color: rgba(243, 195, 76, .9);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .78), 0 0 22px rgba(243, 195, 76, .18);
+  transform: translateY(-4px);
 }
-.artist-card__avatar-wrap {
-  width: 5.4rem;
-  height: 5.4rem;
-  border-radius: 50%;
-  margin-bottom: .95rem;
-  flex: none;
-  display: grid;
-  place-items: center;
+.artist-card__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
-.artist-card__avatar {
+.artist-card__portrait {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(243, 195, 76, .7);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .55);
+  object-position: center 22%;
   display: block;
+  transition: transform .48s cubic-bezier(.22, 1, .36, 1);
+}
+.artist-card__portrait--svg {
+  width: 64%;
+  max-width: 172px;
+  height: auto;
+  aspect-ratio: 1;
+  margin-top: 14%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .75));
+}
+.artist-card:hover .artist-card__portrait {
+  transform: scale(1.06);
+}
+.artist-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 11, .02) 32%, rgba(10, 10, 11, .74) 72%, rgba(10, 10, 11, .97) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1.15rem 1.2rem;
+  box-sizing: border-box;
+}
+.artist-card__info {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+.artist-card__label {
+  display: block;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #f3c34c;
+  margin-bottom: .2rem;
 }
 .artist-card__name {
   margin: 0;
   color: #ffffff;
-  font-size: 1.02rem;
-  letter-spacing: .05em;
-  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: .04em;
+  font-weight: 800;
   text-transform: uppercase;
-  line-height: 1.25;
-  min-height: 2.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  line-height: 1.2;
+  word-break: break-word;
 }
 .artist-card__socials {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .65rem;
-  margin-top: auto;
-  padding-top: .85rem;
-  min-height: 2.2rem;
+  flex-shrink: 0;
 }
 .artist-card--tba {
-  border: 1px dashed rgba(243, 195, 76, .3);
-  background: rgba(10, 10, 11, .45);
-  opacity: .8;
+  border: 1px dashed rgba(243, 195, 76, .35);
+  background: radial-gradient(circle at 50% 38%, rgba(243, 195, 76, .08), #0d0c0a 65%);
 }
 .artist-card--tba:hover {
-  border-color: rgba(243, 195, 76, .55);
-  opacity: .95;
+  border-color: rgba(243, 195, 76, .65);
+}
+.artist-card--tba .artist-card__media {
+  align-items: center;
+  padding-bottom: 2.5rem;
 }
 .artist-card--tba .artist-card__avatar-placeholder {
-  width: 100%;
-  height: 100%;
+  width: 5.2rem;
+  height: 5.2rem;
   border-radius: 50%;
-  border: 1.5px dashed rgba(243, 195, 76, .35);
+  border: 1.5px dashed rgba(243, 195, 76, .45);
   display: grid;
   place-items: center;
-  background: rgba(243, 195, 76, .03);
+  background: rgba(243, 195, 76, .04);
 }
 .artist-card--tba .artist-card__avatar-placeholder .ico {
   width: 2rem;
   height: 2rem;
-  stroke: rgba(243, 195, 76, .45);
+  margin: 0;
+  stroke: rgba(243, 195, 76, .55);
   fill: none;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .artist-card--tba .artist-card__name {
-  color: #9e9a90;
-  font-weight: 500;
-}
-.artist-card__status {
-  margin-top: auto;
-  padding-top: .85rem;
-  font-size: .8rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: rgba(243, 195, 76, .65);
-  font-weight: 600;
-  min-height: 2.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: #d6d0c4;
+  font-weight: 700;
 }
 .social {
   display: grid;
   place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 2.35rem;
+  height: 2.35rem;
   border-radius: 50%;
-  border: 1px solid rgba(243, 195, 76, .5);
-  background: rgba(10, 10, 11, .5);
-  transition: border-color .2s, box-shadow .2s, transform .2s;
+  border: 1px solid rgba(243, 195, 76, .6);
+  background: rgba(10, 10, 11, .65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: border-color .22s ease, box-shadow .22s ease, background .22s ease, transform .22s ease;
   text-decoration: none;
 }
-.social:hover {
+.social::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.artist-card:hover .social:not(.social--muted),
+.social:not(.social--muted):hover {
   border-color: #f3c34c;
-  box-shadow: 0 0 12px rgba(243, 195, 76, .5);
-  transform: translateY(-2px);
+  background: #f3c34c;
+  box-shadow: 0 0 14px rgba(243, 195, 76, .5);
+  transform: scale(1.06);
 }
 .social .ico {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.05rem;
+  height: 1.05rem;
   margin: 0 !important;
   fill: #f3c34c;
   stroke: none;
+  transition: fill .22s ease;
+}
+.artist-card:hover .social:not(.social--muted) .ico,
+.social:not(.social--muted):hover .ico {
+  fill: #120f07;
 }
 .social--muted {
   opacity: .4;
   border-color: rgba(255, 255, 255, .2);
   cursor: default;
 }
+.social--muted::after {
+  display: none;
+}
 .social--muted .ico {
-  stroke: #888;
+  fill: #888;
+}
+
+@media (max-width: 47.99rem) {
+  .community-slide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem;
+  }
+  .community-slide--single .artist-card {
+    width: calc(50% - 0.35rem);
+    max-width: 14rem;
+  }
+  .artist-card {
+    border-radius: 14px;
+  }
+  .artist-card__overlay {
+    padding: .75rem .75rem;
+    gap: .45rem;
+  }
+  .artist-card__label {
+    font-size: .58rem;
+  }
+  .artist-card__name {
+    font-size: .84rem;
+    letter-spacing: .02em;
+  }
+  .social {
+    width: 1.95rem;
+    height: 1.95rem;
+  }
+  .social .ico {
+    width: .92rem;
+    height: .92rem;
+  }
 }
 
 /* ===== Production Points (Creative Space, From Idea to Event) ===== */

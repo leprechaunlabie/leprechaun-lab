@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <title>Leprechaun Lab – Панель администратора</title>
 <link rel="stylesheet" href="css/style.css?v=22">
-<link rel="stylesheet" href="css/extras.css?v=29">
+<link rel="stylesheet" href="css/extras.css?v=31">
 <style>
   /* Admin Panel Dedicated Styles */
   :root {
@@ -878,20 +878,24 @@
         <label for="artistName">DJ-никнейм / Имя артиста *</label>
         <input type="text" id="artistName" class="form-control" required placeholder="Например: DJ SANDROO">
       </div>
+      <div class="form-group" id="artistRoleGroup">
+        <label for="artistRole">Подпись / Роль (опционально)</label>
+        <input type="text" id="artistRole" class="form-control" placeholder="Например: Resident DJ / Live / Limerick (по умолчанию: Artist)">
+      </div>
       <div class="form-group" id="artistInstaGroup">
         <label for="artistInsta">Ссылка на Instagram <span id="artistInstaReqMark">*</span></label>
         <input type="text" id="artistInsta" class="form-control" required placeholder="https://www.instagram.com/djname/ или @djname">
         <div class="hint">Можно вставить полную ссылку или просто @никнейм.</div>
       </div>
       <div class="form-group" id="artistAvatarGroup">
-        <label>Мини-аватар артиста (с авто-оптимизацией)</label>
+        <label>Портрет артиста (авто-оптимизация 4:5)</label>
         <div class="upload-preview-row">
-          <div class="avatar-preview-circle" id="artistPreviewWrap">
-            <img id="artistPreviewImg" src="" alt="Превью аватара" style="display:none;">
+          <div class="avatar-preview-circle" id="artistPreviewWrap" style="border-radius:12px;width:68px;height:85px;">
+            <img id="artistPreviewImg" src="" alt="Превью портрета" style="display:none;object-position:center 22%;">
             <span id="artistPreviewPlaceholder" style="color:var(--gold);font-size:1.3rem;">🎧</span>
           </div>
           <div style="flex:1;min-width:210px;">
-            <input type="text" id="artistAvatar" class="form-control" placeholder="URL аватара (например: images/artist-sandroo.svg)">
+            <input type="text" id="artistAvatar" class="form-control" placeholder="URL фото (например: images/artist-sandroo.svg)">
             <div style="margin-top:.65rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
               <label class="btn-admin" style="margin:0;cursor:pointer;white-space:nowrap;">
                 Загрузить фото
@@ -900,7 +904,7 @@
               <button type="button" class="btn-admin btn-admin-danger" id="btnClearArtistAvatar" style="display:none;">Очистить</button>
             </div>
             <div id="artistOptStatus" style="display:none;"></div>
-            <div class="hint">Любое фото автоматически обрезается в квадрат 240×240 px и сжимается в WebP (~10–25 КБ), чтобы не раздувать сайт.</div>
+            <div class="hint">Любое фото автоматически кадрируется в портрет 4:5 (до 480×600 px) и сжимается в WebP (~15–45 КБ) для идеальной чёткости и лёгкого веса сайта.</div>
           </div>
         </div>
       </div>
@@ -1109,6 +1113,7 @@
       maxWidth = 240,
       maxHeight = 240,
       squareCrop = false,
+      cropAspect = null,
       quality = 0.80,
       targetMaxBytes = 40 * 1024,
       allowSvg = false,
@@ -1142,7 +1147,21 @@
           let sx = 0, sy = 0, sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
           let dw, dh;
 
-          if (squareCrop) {
+          if (cropAspect) {
+            const srcAspect = sw / sh;
+            if (srcAspect > cropAspect) {
+              const newW = Math.round(sh * cropAspect);
+              sx = Math.round((sw - newW) / 2);
+              sw = newW;
+            } else {
+              const newH = Math.round(sw / cropAspect);
+              sy = Math.round((sh - newH) * 0.22);
+              sh = newH;
+            }
+            const scale = Math.min(1, maxWidth / sw, maxHeight / sh);
+            dw = Math.max(1, Math.round(sw * scale));
+            dh = Math.max(1, Math.round(sh * scale));
+          } else if (squareCrop) {
             const side = Math.min(sw, sh);
             sx = Math.round((sw - side) / 2);
             sy = Math.round((sh - side) / 2);
@@ -1864,6 +1883,7 @@
     const reqMark = document.getElementById('artistInstaReqMark');
     instaInput.required = !isTba;
     if (reqMark) reqMark.style.display = isTba ? 'none' : 'inline';
+    document.getElementById('artistRoleGroup').style.display = isTba ? 'none' : 'block';
     document.getElementById('artistInstaGroup').style.display = isTba ? 'none' : 'block';
     document.getElementById('artistAvatarGroup').style.display = isTba ? 'none' : 'block';
   }
@@ -1895,6 +1915,7 @@
 
     const a = isNew ? {} : siteData.artists[idx];
     document.getElementById('artistName').value = a.name || '';
+    document.getElementById('artistRole').value = a.role || '';
     document.getElementById('artistInsta').value = a.instagram || '';
     document.getElementById('artistAvatar').value = a.avatar || '';
     document.getElementById('artistFileInput').value = '';
@@ -1912,18 +1933,18 @@
     if (!file) return;
     try {
       const info = await optimizeImageFile(file, {
-        maxWidth: 240,
-        maxHeight: 240,
-        squareCrop: true,
+        maxWidth: 480,
+        maxHeight: 600,
+        cropAspect: 4 / 5,
         quality: 0.80,
-        targetMaxBytes: 35 * 1024,
+        targetMaxBytes: 55 * 1024,
         allowSvg: true,
         preferAlpha: false
       });
       document.getElementById('artistAvatar').value = info.dataUrl;
       updateArtistAvatarPreview(info.dataUrl);
       showOptBadge('artistOptStatus', info);
-      showToast(`✓ Аватар сжат: ${formatBytes(info.originalBytes)} → ${formatBytes(info.optimizedBytes)} (240×240 ${info.formatLabel})`);
+      showToast(`✓ Портрет сжат: ${formatBytes(info.originalBytes)} → ${formatBytes(info.optimizedBytes)} (${info.width}×${info.height} ${info.formatLabel})`);
     } catch (err) {
       showToast('❌ Не удалось оптимизировать фото: ' + err.message, false);
     } finally {
@@ -1937,13 +1958,14 @@
     const idVal = document.getElementById('editArtistId').value;
     const name = document.getElementById('artistName').value.trim();
     const isTba = document.getElementById('artistIsTba').checked;
+    const role = isTba ? '' : document.getElementById('artistRole').value.trim();
     const instagram = isTba ? '' : normalizeInstagramUrl(document.getElementById('artistInsta').value);
     const avatar = isTba ? '' : (document.getElementById('artistAvatar').value.trim() || 'images/artist-sandroo.svg');
 
     if (idVal === '') {
       const newArtist = {
         id: 'artist-' + Date.now(),
-        name, instagram, avatar, isTba,
+        name, role, instagram, avatar, isTba,
         status: isTba ? 'Spot open' : ''
       };
       if (!isTba) {
@@ -1960,6 +1982,7 @@
     } else {
       const idx = parseInt(idVal, 10);
       siteData.artists[idx].name = name;
+      siteData.artists[idx].role = role;
       siteData.artists[idx].instagram = instagram;
       siteData.artists[idx].avatar = avatar;
       siteData.artists[idx].isTba = isTba;
