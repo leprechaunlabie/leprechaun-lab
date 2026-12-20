@@ -194,11 +194,11 @@ main h2:not(.sr-only) {
 
 /* ===== Navigation: Burger on all mobile and tablet devices (< 68rem / 1088px) ===== */
 @media (max-width: 67.99rem) {
-  .burger {
+  .site-header .burger {
     display: grid !important;
     margin-left: auto !important;
   }
-  nav {
+  .site-header nav {
     position: absolute !important;
     top: 100% !important;
     left: 0 !important;
@@ -212,10 +212,10 @@ main h2:not(.sr-only) {
     box-shadow: 0 16px 36px rgba(0, 0, 0, .85) !important;
     padding: .5rem 0 !important;
   }
-  nav.open {
+  .site-header nav.open {
     display: flex !important;
   }
-  nav a {
+  .site-header nav a {
     padding: 1rem 1.75rem !important;
     border-top: 1px solid rgba(255, 255, 255, .06) !important;
     border-bottom: none !important;
@@ -224,7 +224,7 @@ main h2:not(.sr-only) {
     text-decoration: none !important;
     transition: background .2s ease, color .2s ease, padding-left .2s ease !important;
   }
-  nav a:hover, nav a[aria-current] {
+  .site-header nav a:hover, .site-header nav a[aria-current] {
     background: rgba(243, 195, 76, .08) !important;
     color: #f3c34c !important;
     padding-left: 2.2rem !important;
@@ -233,10 +233,10 @@ main h2:not(.sr-only) {
 
 /* Full-Screen Computer / Desktop Only (>= 68rem / 1088px) */
 @media (min-width: 68rem) {
-  .burger {
+  .site-header .burger {
     display: none !important;
   }
-  nav {
+  .site-header nav {
     position: static !important;
     display: flex !important;
     flex-direction: row !important;
@@ -247,7 +247,7 @@ main h2:not(.sr-only) {
     box-shadow: none !important;
     padding: 0 !important;
   }
-  nav a {
+  .site-header nav a {
     padding: 0 0 4px !important;
     border: 0 !important;
     border-bottom: 2px solid transparent !important;
@@ -256,13 +256,13 @@ main h2:not(.sr-only) {
     text-decoration: none !important;
     transition: border-color .2s ease, color .2s ease !important;
   }
-  nav a:hover, nav a[aria-current] {
+  .site-header nav a:hover, .site-header nav a[aria-current] {
     border-bottom-color: #f3c34c !important;
     color: #ffffff !important;
   }
 }
 @media (min-width: 76rem) {
-  nav {
+  .site-header nav {
     gap: 2.2rem !important;
     font-size: 1.05rem !important;
   }

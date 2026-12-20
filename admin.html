@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0b">
 <title>Leprechaun Lab – Панель администратора</title>
-<link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/extras.css?v=28">
+<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/extras.css?v=29">
 <style>
   /* Admin Panel Dedicated Styles */
   :root {
@@ -112,12 +112,11 @@
   /* Navigation Tabs */
   .admin-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: .5rem;
     border-bottom: 1.5px solid rgba(243, 195, 76, 0.25);
-    padding-bottom: .5rem;
-    margin-bottom: 2rem;
-    overflow-x: auto;
-    scrollbar-width: thin;
+    padding-bottom: .75rem;
+    margin-bottom: 1.75rem;
   }
   .admin-tab {
     padding: .65rem 1.25rem;
@@ -562,13 +561,13 @@
 
 <main class="admin-container">
   <!-- Tabs Navigation -->
-  <nav class="admin-tabs" role="tablist">
+  <div class="admin-tabs" role="tablist" aria-label="Разделы админ-панели">
     <button type="button" class="admin-tab active" data-tab="announcements">📢 Анонсы</button>
     <button type="button" class="admin-tab" data-tab="projects">📁 Selected Projects</button>
     <button type="button" class="admin-tab" data-tab="sponsors">🤝 Спонсоры</button>
     <button type="button" class="admin-tab" data-tab="artists">🎧 Artist Community</button>
     <button type="button" class="admin-tab" data-tab="sections">✏️ Тексты секций</button>
-  </nav>
+  </div>
 
   <div class="db-status-bar" id="dbStatusBar">
     <span id="dbSizeInfo">📦 Размер базы сайта: загрузка...</span>
