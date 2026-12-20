@@ -15,16 +15,113 @@
       .replace(/'/g, '&#039;');
   }
 
-  function applyAnnouncements(announcement) {
+  const MAX_ANNOUNCEMENTS = 4;
+
+  function renderAnnouncementCard(item, idx) {
+    const article = document.createElement('article');
+    article.className = 'announcement-card';
+    if (item.id) article.id = item.id;
+    const titleId = 'event-title-' + idx;
+    article.setAttribute('aria-labelledby', titleId);
+
+    const hasPoster = !!(item.posterUrl && item.posterUrl.trim());
+    const posterHtml = hasPoster
+      ? `<div class="announcement-poster-wrap">
+          <img class="announcement-poster" src="${escapeHtml(item.posterUrl)}" width="800" height="1000" alt="${escapeHtml(item.title || 'Event Poster')}" loading="lazy">
+        </div>`
+      : '';
+
+    const hasText = !!(item.text && item.text.trim());
+    const paragraphsHtml = hasText
+      ? item.text.split(/\n\n+/).filter(p => p.trim()).map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')
+      : '';
+
+    const detailsHtml = hasText
+      ? `<details class="announcement-details">
+          <summary class="announcement-more">
+            <span class="announcement-more__text">Learn more</span>
+            <svg class="announcement-more__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="announcement-text">${paragraphsHtml}</div>
+        </details>`
+      : '';
+
+    const links = Array.isArray(item.links) ? item.links.filter(l => l && (l.label || l.url)) : [];
+    const linksHtml = links.length > 0
+      ? `<div class="announcement-links">${links.map(link => {
+          const cls = link.primary ? 'btn btn-shine' : 'btn btn-outline';
+          const target = link.url && link.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+          return `<a class="${cls}" href="${escapeHtml(link.url || '#')}"${target}>${escapeHtml(link.label || 'Details')}</a>`;
+        }).join('')}</div>`
+      : '';
+
+    const bodyHtml = (detailsHtml || linksHtml)
+      ? `<div class="announcement-body">${detailsHtml}${linksHtml}</div>`
+      : '';
+
+    article.innerHTML = `
+      ${posterHtml}
+      <div class="announcement-info">
+        <div class="announcement-badge-row">
+          ${item.badge ? `<span class="announcement-badge">${escapeHtml(item.badge)}</span>` : ''}
+          ${item.date ? `<span class="announcement-date">${escapeHtml(item.date)}</span>` : ''}
+        </div>
+        <h3 class="announcement-title" id="${titleId}">${escapeHtml(item.title || 'Upcoming Event')}</h3>
+        ${bodyHtml}
+      </div>
+    `;
+
+    const detailsEl = article.querySelector('.announcement-details');
+    if (detailsEl) {
+      const label = detailsEl.querySelector('.announcement-more__text');
+      if (label) {
+        detailsEl.addEventListener('toggle', () => {
+          label.textContent = detailsEl.open ? 'Show less' : 'Learn more';
+        });
+      }
+    }
+
+    return article;
+  }
+
+  function applyAnnouncements(data) {
+    const eventsSection = document.getElementById('upcoming-events');
+    const grid = document.getElementById('eventsGrid');
+
+    // New multi-announcement array format (max 4 events)
+    if (data && Array.isArray(data.announcements) && grid) {
+      const activeItems = data.announcements
+        .filter(item => item && item.enabled !== false)
+        .slice(0, MAX_ANNOUNCEMENTS);
+
+      if (activeItems.length === 0) {
+        if (eventsSection) eventsSection.classList.add('is-hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      if (eventsSection) eventsSection.classList.remove('is-hidden');
+      grid.innerHTML = '';
+      activeItems.forEach((item, idx) => {
+        grid.appendChild(renderAnnouncementCard(item, idx));
+      });
+      grid.classList.toggle('events-grid--single', activeItems.length === 1);
+      return;
+    }
+
+    // Legacy singular announcement format (updates #announcements alongside static #dj-camp)
+    const announcement = data ? data.announcement : null;
     const section = document.getElementById('announcements');
     if (!section) return;
 
     if (!announcement || announcement.enabled === false) {
       section.classList.add('is-hidden');
+      if (grid) grid.classList.add('events-grid--single');
       return;
     }
 
     section.classList.remove('is-hidden');
+    if (grid) grid.classList.remove('events-grid--single');
 
     const badge = document.getElementById('announcementBadge');
     if (badge && announcement.badge) badge.textContent = announcement.badge;
@@ -305,7 +402,7 @@
     if (localContent) {
       try {
         const data = JSON.parse(localContent);
-        applyAnnouncements(data.announcement);
+        applyAnnouncements(data);
         applySectionTexts(data.sections);
         applyProjects(data.projects);
         applyArtists(data.artists);
@@ -324,7 +421,7 @@
         return res.json();
       })
       .then(data => {
-        applyAnnouncements(data.announcement);
+        applyAnnouncements(data);
         applySectionTexts(data.sections);
         applyProjects(data.projects);
         applyArtists(data.artists);

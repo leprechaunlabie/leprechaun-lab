@@ -7,7 +7,7 @@
 <title>Leprechaun Lab – Events &amp; Production in Ireland</title>
 <meta name="description" content="Leprechaun Lab organises music events and provides DJ sets, sound, lighting and technical production in Ireland. Partner with us as a sponsor, artist or venue.">
 <link rel="stylesheet" href="css/style.css?v=22">
-<link rel="stylesheet" href="css/extras.css?v=38">
+<link rel="stylesheet" href="css/extras.css?v=40">
 </head>
 <body>
 
@@ -62,92 +62,88 @@
     </div>
   </section>
 
-  <!-- Upcoming Events: DJ CAMP + Admin-Managed Announcement -->
+  <!-- Upcoming Events: up to 4 poster-first event cards (configurable via Admin Portal) -->
   <section id="upcoming-events" class="panel panel--wide events-section" aria-labelledby="upcoming-events-heading">
     <h2 id="upcoming-events-heading">Upcoming Events</h2>
-    <div class="events-grid">
+    <div class="events-grid" id="eventsGrid">
       <!-- Event 1: DJ CAMP -->
       <article id="dj-camp" class="announcement-card" aria-labelledby="dj-camp-title">
-        <div class="announcement-top">
-          <div class="announcement-poster-wrap">
-            <a href="images/Final.png" target="_blank" rel="noopener" class="announcement-poster-link" aria-label="View the full DJ CAMP poster">
-              <img class="announcement-poster" src="images/Final.png" width="1080" height="1350" alt="DJ CAMP, 3–4 January 2027, Moig Lodge, Shanagolden, Co. Limerick. €100 all-inclusive. Limited to 20 participants." loading="lazy">
-            </a>
-          </div>
-          <div class="announcement-head">
-            <div class="announcement-badge-row">
-              <span class="announcement-badge">Upcoming Event</span>
-              <span class="announcement-date">3–4 January 2027 · Moig Lodge, Shanagolden, Co. Limerick</span>
-            </div>
-            <h3 class="announcement-title" id="dj-camp-title">DJ CAMP — Private Countryside Retreat for DJs &amp; Music Producers</h3>
-          </div>
+        <div class="announcement-poster-wrap">
+          <a href="images/Final.png" target="_blank" rel="noopener" class="announcement-poster-link" aria-label="View the full DJ CAMP poster">
+            <img class="announcement-poster" src="images/Final.png" width="1080" height="1350" alt="DJ CAMP, 3–4 January 2027, Moig Lodge, Shanagolden, Co. Limerick. €100 all-inclusive. Limited to 20 participants." loading="lazy">
+          </a>
         </div>
-        <div class="announcement-body">
-          <details class="announcement-details">
-            <summary class="announcement-more">
-              <span class="announcement-more__text">Learn more</span>
-              <svg class="announcement-more__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </summary>
-            <div class="announcement-text">
-              <p><strong>Dates:</strong> January 3–4, 2027<br>
-              <strong>Location:</strong> Moig Lodge, Shanagolden, Co. Limerick, Ireland</p>
-              <p><strong>The Format</strong></p>
-              <p>48 hours of total immersion in music, networking and knowledge sharing within a private community of DJs and music producers. Strictly limited to 20 participants.</p>
-              <p><strong>Location &amp; Sound</strong></p>
-              <p>Set in the scenic countryside of West Limerick, Moig Lodge is a spacious renovated estate featuring seven bedrooms, comfortable accommodation for 20 guests, a private on-site bar and a dedicated dance hall.</p>
-              <p>A professional Electro-Voice ETX PA system and club-standard DJ equipment provide an immersive listening and performance experience.</p>
-              <p><strong>Program &amp; Goals</strong></p>
-              <ul style="padding-inline-start:1.25em;margin:0 0 1em">
-                <li><strong>Demo Listening Sessions:</strong> Present your works-in-progress, unreleased tracks and fresh mixes, and receive constructive feedback from fellow artists.</li>
-                <li><strong>Networking &amp; Experience:</strong> Exchange ideas, discuss projects, bookings and production techniques, and explore future collaborations.</li>
-                <li><strong>Open B2B Sets:</strong> Spontaneous back-to-back DJ sessions around the clock.</li>
-              </ul>
-              <p><strong>Participation Fee — €100 All-inclusive</strong></p>
-              <ul style="padding-inline-start:1.25em;margin:0 0 1em">
-                <li>Estate rental and accommodation</li>
-                <li>Professional sound and DJ equipment</li>
-                <li>Full music and networking programme</li>
-                <li>BBQ and beer (limited beer supply)</li>
-              </ul>
-              <p><strong>Only 20 places available. Reserve your spot in advance.</strong></p>
-              <p><a href="mailto:leprechaunlabie@gmail.com">leprechaunlabie@gmail.com</a><br>
-              <a href="https://moiglodge.ie" target="_blank" rel="noopener">moiglodge.ie</a></p>
+        <div class="announcement-info">
+          <div class="announcement-badge-row">
+            <span class="announcement-badge">Upcoming Event</span>
+            <span class="announcement-date">3–4 January 2027 · Moig Lodge, Shanagolden, Co. Limerick</span>
+          </div>
+          <h3 class="announcement-title" id="dj-camp-title">DJ CAMP — Private Countryside Retreat for DJs &amp; Music Producers</h3>
+          <div class="announcement-body">
+            <details class="announcement-details">
+              <summary class="announcement-more">
+                <span class="announcement-more__text">Learn more</span>
+                <svg class="announcement-more__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <div class="announcement-text">
+                <p><strong>Dates:</strong> January 3–4, 2027<br>
+                <strong>Location:</strong> Moig Lodge, Shanagolden, Co. Limerick, Ireland</p>
+                <p><strong>The Format</strong></p>
+                <p>48 hours of total immersion in music, networking and knowledge sharing within a private community of DJs and music producers. Strictly limited to 20 participants.</p>
+                <p><strong>Location &amp; Sound</strong></p>
+                <p>Set in the scenic countryside of West Limerick, Moig Lodge is a spacious renovated estate featuring seven bedrooms, comfortable accommodation for 20 guests, a private on-site bar and a dedicated dance hall.</p>
+                <p>A professional Electro-Voice ETX PA system and club-standard DJ equipment provide an immersive listening and performance experience.</p>
+                <p><strong>Program &amp; Goals</strong></p>
+                <ul style="padding-inline-start:1.25em;margin:0 0 1em">
+                  <li><strong>Demo Listening Sessions:</strong> Present your works-in-progress, unreleased tracks and fresh mixes, and receive constructive feedback from fellow artists.</li>
+                  <li><strong>Networking &amp; Experience:</strong> Exchange ideas, discuss projects, bookings and production techniques, and explore future collaborations.</li>
+                  <li><strong>Open B2B Sets:</strong> Spontaneous back-to-back DJ sessions around the clock.</li>
+                </ul>
+                <p><strong>Participation Fee — €100 All-inclusive</strong></p>
+                <ul style="padding-inline-start:1.25em;margin:0 0 1em">
+                  <li>Estate rental and accommodation</li>
+                  <li>Professional sound and DJ equipment</li>
+                  <li>Full music and networking programme</li>
+                  <li>BBQ and beer (limited beer supply)</li>
+                </ul>
+                <p><strong>Only 20 places available. Reserve your spot in advance.</strong></p>
+                <p><a href="mailto:leprechaunlabie@gmail.com">leprechaunlabie@gmail.com</a><br>
+                <a href="https://moiglodge.ie" target="_blank" rel="noopener">moiglodge.ie</a></p>
+              </div>
+            </details>
+            <div class="announcement-links">
+              <a class="btn btn-shine" href="mailto:leprechaunlabie@gmail.com?subject=DJ%20CAMP%20Reservation">Reserve Your Spot</a>
+              <a class="btn btn-outline" href="https://moiglodge.ie" target="_blank" rel="noopener">Explore Moig Lodge</a>
             </div>
-          </details>
-          <div class="announcement-links">
-            <a class="btn btn-shine" href="mailto:leprechaunlabie@gmail.com?subject=DJ%20CAMP%20Reservation">Reserve Your Spot</a>
-            <a class="btn btn-outline" href="https://moiglodge.ie" target="_blank" rel="noopener">Explore Moig Lodge</a>
           </div>
         </div>
       </article>
 
       <!-- Event 2: Admin-Managed Announcement -->
       <article id="announcements" class="announcement-card" aria-labelledby="announcementTitle">
-        <div class="announcement-top">
-          <div class="announcement-poster-wrap">
-            <img class="announcement-poster" id="announcementPoster" src="images/logo-new.png" width="800" height="1000" alt="Event Poster" loading="lazy">
-          </div>
-          <div class="announcement-head">
-            <div class="announcement-badge-row">
-              <span class="announcement-badge" id="announcementBadge">Upcoming Event</span>
-              <span class="announcement-date" id="announcementDate">Saturday, 20 February 2027 · Newcastle West</span>
-            </div>
-            <h3 class="announcement-title" id="announcementTitle">Sound Odyssey — Live Electronic Journey</h3>
-          </div>
+        <div class="announcement-poster-wrap">
+          <img class="announcement-poster" id="announcementPoster" src="images/logo-new.png" width="800" height="1000" alt="Event Poster" loading="lazy">
         </div>
-        <div class="announcement-body">
-          <details class="announcement-details" id="announcementDetails">
-            <summary class="announcement-more">
-              <span class="announcement-more__text">Learn more</span>
-              <svg class="announcement-more__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </summary>
-            <div class="announcement-text" id="announcementText">
-              <p>Join us this February in Newcastle West for an immersive electronic night. Underground techno, psy sounds, and breakbeat energy — no mainstream, no radio pop, no covers. Loud, honest Martin Audio sound and laser show.</p>
+        <div class="announcement-info">
+          <div class="announcement-badge-row">
+            <span class="announcement-badge" id="announcementBadge">Upcoming Event</span>
+            <span class="announcement-date" id="announcementDate">Saturday, 20 February 2027 · Newcastle West</span>
+          </div>
+          <h3 class="announcement-title" id="announcementTitle">Sound Odyssey — Live Electronic Journey</h3>
+          <div class="announcement-body">
+            <details class="announcement-details" id="announcementDetails">
+              <summary class="announcement-more">
+                <span class="announcement-more__text">Learn more</span>
+                <svg class="announcement-more__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <div class="announcement-text" id="announcementText">
+                <p>Join us this February in Newcastle West for an immersive electronic night. Underground techno, psy sounds, and breakbeat energy — no mainstream, no radio pop, no covers. Loud, honest Martin Audio sound and laser show.</p>
+              </div>
+            </details>
+            <div class="announcement-links" id="announcementLinks">
+              <a class="btn btn-shine" href="https://wa.me/353899752408?text=Hi!%20I'd%20like%20to%20reserve%20tickets%20for%20Sound%20Odyssey%202027." target="_blank" rel="noopener">Get Tickets / RSVP</a>
+              <a class="btn btn-outline" href="#contact">Discuss Sponsorship</a>
             </div>
-          </details>
-          <div class="announcement-links" id="announcementLinks">
-            <a class="btn btn-shine" href="https://wa.me/353899752408?text=Hi!%20I'd%20like%20to%20reserve%20tickets%20for%20Sound%20Odyssey%202027." target="_blank" rel="noopener">Get Tickets / RSVP</a>
-            <a class="btn btn-outline" href="#contact">Discuss Sponsorship</a>
           </div>
         </div>
       </article>
@@ -1182,6 +1178,6 @@
     }
   });
 </script>
-<script src="js/site-data.js?v=10"></script>
+<script src="js/site-data.js?v=11"></script>
 </body>
 </html>

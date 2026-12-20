@@ -265,6 +265,19 @@
     transform: translateX(24px);
     background-color: #12100b;
   }
+  .switch--sm {
+    width: 40px;
+    height: 22px;
+  }
+  .switch--sm .slider:before {
+    width: 16px;
+    height: 16px;
+    left: 2px;
+    bottom: 2px;
+  }
+  .switch--sm input:checked + .slider:before {
+    transform: translateX(18px);
+  }
   .toggle-label {
     font-weight: 700;
     font-size: 1rem;
@@ -720,76 +733,17 @@
   <div class="tab-pane active" id="tab-announcements">
     <div class="admin-card">
       <div class="admin-card-header">
-        <h2>Секция «Анонсы» (Announcements)</h2>
-        <span class="hint">Отображается сразу после главного экрана (Hero)</span>
-      </div>
-
-      <div class="toggle-wrap">
-        <label class="switch">
-          <input type="checkbox" id="announcementEnabled">
-          <span class="slider"></span>
-        </label>
         <div>
-          <div class="toggle-label" id="announcementEnabledText">Отображать анонс на сайте</div>
-          <div class="hint">Включите галочку, чтобы блок анонса появился на главной странице</div>
+          <h2>Анонсы событий (Upcoming Events) <span id="announcementsCountBadge" style="display:inline-block;margin-left:.5rem;padding:.15rem .6rem;border-radius:999px;font-size:.78rem;background:rgba(243,195,76,0.16);border:1px solid rgba(243,195,76,0.45);color:#f6cf5d;vertical-align:middle;">0 / 4</span></h2>
+          <span class="hint">Максимум 4 анонса. На ПК и планшете — по 2 афиши в ряд, на мобильном — по 1 афише на экран.</span>
         </div>
-      </div>
-
-      <div class="form-group">
-        <label for="announcementBadge">Бейдж / Тип анонса</label>
-        <input type="text" id="announcementBadge" class="form-control" placeholder="Например: Upcoming Event / Special Announcement">
-      </div>
-
-      <div class="form-group">
-        <label for="announcementTitle">Заголовок события</label>
-        <input type="text" id="announcementTitle" class="form-control" placeholder="Например: St. Patrick’s Electronic Night 2027">
-      </div>
-
-      <div class="form-group">
-        <label for="announcementDate">Дата и локация</label>
-        <input type="text" id="announcementDate" class="form-control" placeholder="Например: Saturday, 14 March 2027 · Limerick, Ireland">
-      </div>
-
-      <div class="form-group">
-        <label for="announcementText">Текст анонса / Описание</label>
-        <textarea id="announcementText" class="form-control" rows="4" placeholder="Подробное описание события, лайнапа, звука и атмосферы..."></textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Афиша / Фотография события</label>
-        <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;">
-          <div style="flex:1;min-width:260px;">
-            <input type="text" id="announcementPosterUrl" class="form-control" placeholder="URL изображения или путь (например: images/announcement-sample.svg)">
-            <div style="margin-top:.75rem;display:flex;gap:.5rem;align-items:center;">
-              <label class="btn-admin" style="margin:0;cursor:pointer;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Загрузить фото с устройства
-                <input type="file" id="posterFileInput" accept="image/*" style="display:none;">
-              </label>
-              <button type="button" class="btn-admin btn-admin-danger" id="btnClearPoster" style="display:none;">Удалить</button>
-            </div>
-            <div id="posterOptStatus" style="display:none;"></div>
-            <div class="hint">Поддерживаются форматы JPG, PNG, WebP, SVG. Загруженные афиши автоматически оптимизируются (до 1000×1250 px, WebP) для быстрой загрузки сайта.</div>
-          </div>
-          <div id="posterPreviewWrap" style="width:140px;height:175px;border:1px solid var(--border-gold);border-radius:10px;overflow:hidden;background:#000;display:grid;place-items:center;">
-            <img id="posterPreviewImg" src="" alt="Превью" style="width:100%;height:100%;object-fit:cover;display:none;">
-            <span id="posterPreviewPlaceholder" style="color:#777;font-size:.8rem;text-align:center;padding:.5rem;">Нет постера</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Кликабельные ссылки и кнопки</label>
-        <div id="announcementLinksList" style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1rem;"></div>
-        <button type="button" class="btn-admin" id="btnAddAnnouncementLink">
+        <button type="button" class="btn-admin btn-admin-primary" id="btnOpenAddAnnouncementModal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Добавить кнопку / ссылку
+          Добавить анонс
         </button>
       </div>
 
-      <div style="margin-top:2rem;display:flex;justify-content:flex-end;gap:1rem;">
-        <button type="button" class="btn-admin btn-admin-primary" id="btnSaveAnnouncements">Сохранить анонс</button>
-      </div>
+      <div class="item-list" id="announcementsList"></div>
     </div>
   </div>
 
@@ -902,6 +856,88 @@
     </div>
   </div>
 </main>
+
+<!-- Modal: Announcement Editor -->
+<div class="modal-overlay" id="announcementModal">
+  <div class="modal-box" style="max-width:680px;">
+    <div class="modal-header">
+      <h3 id="announcementModalTitle">Добавить анонс</h3>
+      <button type="button" class="modal-close" onclick="closeModal('announcementModal')">&times;</button>
+    </div>
+    <form id="announcementForm">
+      <input type="hidden" id="editAnnouncementId">
+
+      <div class="toggle-wrap" style="margin-bottom:1.15rem;padding:.7rem 1rem;">
+        <label class="switch">
+          <input type="checkbox" id="announcementEnabled" checked>
+          <span class="slider"></span>
+        </label>
+        <div>
+          <div class="toggle-label" id="announcementEnabledText" style="font-size:.92rem;">Отображать анонс на сайте (Включено)</div>
+          <div class="hint">Выключите, чтобы временно скрыть событие с главной страницы</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.85rem;">
+        <div class="form-group">
+          <label for="announcementBadge">Бейдж / Тип анонса</label>
+          <input type="text" id="announcementBadge" class="form-control" placeholder="Upcoming Event">
+        </div>
+        <div class="form-group">
+          <label for="announcementDate">Дата и локация</label>
+          <input type="text" id="announcementDate" class="form-control" placeholder="20 Feb 2027 · Limerick">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="announcementTitle">Заголовок события *</label>
+        <input type="text" id="announcementTitle" class="form-control" required placeholder="Например: SOUND ODYSSEY — Live Electronic Journey">
+      </div>
+
+      <div class="form-group">
+        <label for="announcementText">Подробное описание (раскрывается по кнопке «Learn more»)</label>
+        <textarea id="announcementText" class="form-control" rows="4" placeholder="Описание события, лайнапа, звука и условий..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Афиша события (занимает основную часть карточки, формат 4:5)</label>
+        <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;">
+          <div style="flex:1;min-width:220px;">
+            <input type="text" id="announcementPosterUrl" class="form-control" placeholder="URL или путь (например: images/Final.png)">
+            <div style="margin-top:.65rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+              <label class="btn-admin" style="margin:0;cursor:pointer;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Загрузить афишу
+                <input type="file" id="posterFileInput" accept="image/*" style="display:none;">
+              </label>
+              <button type="button" class="btn-admin btn-admin-danger" id="btnClearPoster" style="display:none;">Удалить</button>
+            </div>
+            <div id="posterOptStatus" style="display:none;"></div>
+            <div class="hint">Автоматически сжимается до 900×1125 px (WebP, ~100–140 КБ), чтобы сайт открывался мгновенно.</div>
+          </div>
+          <div id="posterPreviewWrap" style="width:112px;height:140px;border:1px solid var(--border-gold);border-radius:10px;overflow:hidden;background:#070708;display:grid;place-items:center;flex-shrink:0;">
+            <img id="posterPreviewImg" src="" alt="Превью афиши" style="width:100%;height:100%;object-fit:contain;display:none;">
+            <span id="posterPreviewPlaceholder" style="color:#777;font-size:.75rem;text-align:center;padding:.4rem;">Нет афиши</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Кнопки и ссылки карточки</label>
+        <div id="announcementLinksList" style="display:flex;flex-direction:column;gap:.6rem;margin-bottom:.75rem;"></div>
+        <button type="button" class="btn-admin" id="btnAddAnnouncementLink">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Добавить кнопку / ссылку
+        </button>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:1rem;margin-top:1.75rem;">
+        <button type="button" class="btn-admin" onclick="closeModal('announcementModal')">Отмена</button>
+        <button type="submit" class="btn-admin btn-admin-primary">Сохранить анонс</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <!-- Modal: Project Editor -->
 <div class="modal-overlay" id="projectModal">
@@ -1234,6 +1270,22 @@
     });
   });
 
+  const MAX_ANNOUNCEMENTS = 4;
+
+  const DEFAULT_DJ_CAMP_EVENT = {
+    id: 'dj-camp',
+    enabled: true,
+    badge: 'Upcoming Event',
+    title: 'DJ CAMP — Private Countryside Retreat for DJs & Music Producers',
+    date: '3–4 January 2027 · Moig Lodge, Shanagolden, Co. Limerick',
+    text: 'Dates: January 3–4, 2027\nLocation: Moig Lodge, Shanagolden, Co. Limerick, Ireland\n\nThe Format\n48 hours of total immersion in music, networking and knowledge sharing within a private community of DJs and music producers. Strictly limited to 20 participants.\n\nLocation & Sound\nSet in the scenic countryside of West Limerick, Moig Lodge is a spacious renovated estate featuring seven bedrooms, comfortable accommodation for 20 guests, a private on-site bar and a dedicated dance hall.\n\nA professional Electro-Voice ETX PA system and club-standard DJ equipment provide an immersive listening and performance experience.\n\nProgram & Goals\n• Demo Listening Sessions: Present your works-in-progress, unreleased tracks and fresh mixes.\n• Networking & Experience: Exchange ideas, bookings and production techniques.\n• Open B2B Sets: Spontaneous back-to-back DJ sessions around the clock.\n\nParticipation Fee — €100 All-inclusive (estate rental, sound & DJ gear, programme, BBQ and beer). Only 20 places available.',
+    posterUrl: 'images/Final.png',
+    links: [
+      { label: 'Reserve Your Spot', url: 'mailto:leprechaunlabie@gmail.com?subject=DJ%20CAMP%20Reservation', primary: true },
+      { label: 'Explore Moig Lodge', url: 'https://moiglodge.ie', primary: false }
+    ]
+  };
+
   const DEFAULT_SPONSORS = [
     {
       id: 'sponsor-1',
@@ -1424,8 +1476,44 @@
     });
   }
 
+  function syncLegacyAnnouncement(data) {
+    if (!data || !Array.isArray(data.announcements)) return;
+    const primary = data.announcements.find(a => a && a.enabled !== false) || data.announcements[0];
+    if (!primary) {
+      data.announcement = { enabled: false };
+      return;
+    }
+    data.announcement = {
+      enabled: primary.enabled !== false,
+      badge: primary.badge || '',
+      title: primary.title || '',
+      date: primary.date || '',
+      text: primary.text || '',
+      posterUrl: (typeof primary.posterUrl === 'string' && !primary.posterUrl.startsWith('data:')) ? primary.posterUrl : '',
+      links: Array.isArray(primary.links) ? primary.links : []
+    };
+  }
+
   function ensureSiteDataDefaults(data) {
     if (!data || typeof data !== 'object') return data;
+    if (!Array.isArray(data.announcements)) {
+      const migrated = [JSON.parse(JSON.stringify(DEFAULT_DJ_CAMP_EVENT))];
+      if (data.announcement && typeof data.announcement === 'object' && (data.announcement.title || data.announcement.posterUrl || data.announcement.text)) {
+        migrated.push({
+          id: 'event-2',
+          enabled: data.announcement.enabled !== false,
+          badge: data.announcement.badge || 'Upcoming Event',
+          title: data.announcement.title || 'Upcoming Event',
+          date: data.announcement.date || '',
+          text: data.announcement.text || '',
+          posterUrl: data.announcement.posterUrl || '',
+          links: Array.isArray(data.announcement.links) ? JSON.parse(JSON.stringify(data.announcement.links)) : []
+        });
+      }
+      data.announcements = migrated;
+    }
+    data.announcements = data.announcements.slice(0, MAX_ANNOUNCEMENTS);
+    syncLegacyAnnouncement(data);
     if (!Array.isArray(data.projects)) data.projects = [];
     if (!Array.isArray(data.artists)) data.artists = [];
     if (!Array.isArray(data.sponsors) || data.sponsors.length === 0) {
@@ -1527,18 +1615,23 @@
       const beforeBytes = new TextEncoder().encode(JSON.stringify(siteData)).length;
       let changed = 0;
 
-      // 1. Poster (> 240 KB)
-      if (siteData.announcement && typeof siteData.announcement.posterUrl === 'string' &&
-          siteData.announcement.posterUrl.startsWith('data:image/') &&
-          !siteData.announcement.posterUrl.startsWith('data:image/svg') &&
-          dataUrlByteSize(siteData.announcement.posterUrl) > 240 * 1024) {
-        const opt = await compressDataUrl(siteData.announcement.posterUrl, {
-          maxWidth: 1000, maxHeight: 1250, quality: 0.80, targetMaxBytes: 180 * 1024
-        });
-        if (opt && opt.length < siteData.announcement.posterUrl.length) {
-          siteData.announcement.posterUrl = opt;
-          changed++;
+      // 1. Event Posters (> 180 KB)
+      if (Array.isArray(siteData.announcements)) {
+        for (const ev of siteData.announcements) {
+          if (ev && typeof ev.posterUrl === 'string' &&
+              ev.posterUrl.startsWith('data:image/') &&
+              !ev.posterUrl.startsWith('data:image/svg') &&
+              dataUrlByteSize(ev.posterUrl) > 180 * 1024) {
+            const opt = await compressDataUrl(ev.posterUrl, {
+              maxWidth: 900, maxHeight: 1125, quality: 0.78, targetMaxBytes: 140 * 1024
+            });
+            if (opt && opt.length < ev.posterUrl.length) {
+              ev.posterUrl = opt;
+              changed++;
+            }
+          }
         }
+        syncLegacyAnnouncement(siteData);
       }
 
       // 2. Artists (> 65 KB)
@@ -1659,21 +1752,119 @@
     populateSections();
   }
 
-  // ================= 1. ANNOUNCEMENTS =================
+  // ================= 1. ANNOUNCEMENTS (UP TO 4) =================
+  let editingAnnouncementLinks = [];
+
   function populateAnnouncements() {
-    const ann = siteData.announcement || {};
-    const enabledEl = document.getElementById('announcementEnabled');
-    enabledEl.checked = !!ann.enabled;
-    updateEnabledText(enabledEl.checked);
+    const list = document.getElementById('announcementsList');
+    const countBadge = document.getElementById('announcementsCountBadge');
+    const addBtn = document.getElementById('btnOpenAddAnnouncementModal');
+    if (!list) return;
 
-    document.getElementById('announcementBadge').value = ann.badge || '';
-    document.getElementById('announcementTitle').value = ann.title || '';
-    document.getElementById('announcementDate').value = ann.date || '';
-    document.getElementById('announcementText').value = ann.text || '';
-    document.getElementById('announcementPosterUrl').value = ann.posterUrl || '';
+    const items = Array.isArray(siteData.announcements) ? siteData.announcements.slice(0, MAX_ANNOUNCEMENTS) : [];
+    siteData.announcements = items;
 
-    updatePosterPreview(ann.posterUrl);
-    renderAnnouncementLinks(ann.links || []);
+    if (countBadge) countBadge.textContent = `${items.length} / ${MAX_ANNOUNCEMENTS}`;
+    if (addBtn) {
+      const atLimit = items.length >= MAX_ANNOUNCEMENTS;
+      addBtn.disabled = atLimit;
+      addBtn.style.opacity = atLimit ? '.5' : '';
+      addBtn.style.cursor = atLimit ? 'not-allowed' : '';
+      addBtn.title = atLimit ? 'Достигнут максимум (4 анонса). Удалите один из существующих, чтобы добавить новый.' : '';
+    }
+
+    list.innerHTML = '';
+    if (items.length === 0) {
+      list.innerHTML = `<div style="padding:1.5rem;text-align:center;color:#999;border:1px dashed rgba(243,195,76,0.3);border-radius:10px;">Анонсов пока нет. Нажмите «Добавить анонс», чтобы создать первый (максимум ${MAX_ANNOUNCEMENTS}).</div>`;
+      return;
+    }
+
+    items.forEach((ev, idx) => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      const isEnabled = ev.enabled !== false;
+      const thumbHtml = ev.posterUrl
+        ? `<img src="${escapeHtml(ev.posterUrl)}" alt="${escapeHtml(ev.title)}" style="width:46px;height:58px;border-radius:7px;object-fit:contain;background:#070708;border:1.5px solid var(--gold);flex-shrink:0;">`
+        : `<div style="width:46px;height:58px;border-radius:7px;border:1.5px dashed rgba(243,195,76,0.45);background:rgba(243,195,76,0.05);display:grid;place-items:center;color:#f3c34c;font-size:.75rem;flex-shrink:0;">📢</div>`;
+
+      const statusBadge = isEnabled
+        ? `<span style="display:inline-block;padding:.1rem .48rem;border-radius:999px;font-size:.7rem;font-weight:700;background:rgba(34,197,94,0.16);border:1px solid rgba(34,197,94,0.5);color:#86efac;">Показывается</span>`
+        : `<span style="display:inline-block;padding:.1rem .48rem;border-radius:999px;font-size:.7rem;font-weight:700;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.2);color:#9ca3af;">Скрыт</span>`;
+
+      row.innerHTML = `
+        ${thumbHtml}
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.2rem;">
+            <span style="font-size:.74rem;font-weight:800;color:var(--gold);">#${idx + 1}</span>
+            ${statusBadge}
+            ${ev.badge ? `<span style="font-size:.72rem;color:#c9b88a;">${escapeHtml(ev.badge)}</span>` : ''}
+          </div>
+          <div class="item-title" style="${isEnabled ? '' : 'opacity:.6;'}">${escapeHtml(ev.title || 'Без названия')}</div>
+          ${ev.date ? `<div class="item-sub">${escapeHtml(ev.date)}</div>` : ''}
+        </div>
+        <div class="item-actions" style="flex-wrap:wrap;">
+          <label class="switch switch--sm" title="${isEnabled ? 'Скрыть анонс' : 'Показать анонс'}" style="margin-right:.2rem;">
+            <input type="checkbox" class="toggle-ev-enabled" data-idx="${idx}" ${isEnabled ? 'checked' : ''}>
+            <span class="slider"></span>
+          </label>
+          <button type="button" class="btn-admin btn-move-ev-up" data-idx="${idx}" ${idx === 0 ? 'disabled style="opacity:.35;padding:.35rem .5rem;"' : 'style="padding:.35rem .5rem;"'} title="Выше">↑</button>
+          <button type="button" class="btn-admin btn-move-ev-down" data-idx="${idx}" ${idx === items.length - 1 ? 'disabled style="opacity:.35;padding:.35rem .5rem;"' : 'style="padding:.35rem .5rem;"'} title="Ниже">↓</button>
+          <button type="button" class="btn-admin btn-edit-ev" data-idx="${idx}">Изменить</button>
+          <button type="button" class="btn-admin btn-admin-danger btn-del-ev" data-idx="${idx}">Удалить</button>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll('.toggle-ev-enabled').forEach(chk => {
+      chk.addEventListener('change', () => {
+        const i = parseInt(chk.getAttribute('data-idx'), 10);
+        siteData.announcements[i].enabled = chk.checked;
+        syncLegacyAnnouncement(siteData);
+        saveLocalData();
+        populateAnnouncements();
+        showToast(chk.checked ? '✓ Анонс включён на сайте' : '✓ Анонс скрыт с сайта');
+      });
+    });
+
+    list.querySelectorAll('.btn-move-ev-up').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = parseInt(btn.getAttribute('data-idx'), 10);
+        if (i <= 0) return;
+        [siteData.announcements[i - 1], siteData.announcements[i]] = [siteData.announcements[i], siteData.announcements[i - 1]];
+        syncLegacyAnnouncement(siteData);
+        saveLocalData();
+        populateAnnouncements();
+      });
+    });
+
+    list.querySelectorAll('.btn-move-ev-down').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = parseInt(btn.getAttribute('data-idx'), 10);
+        if (i >= siteData.announcements.length - 1) return;
+        [siteData.announcements[i + 1], siteData.announcements[i]] = [siteData.announcements[i], siteData.announcements[i + 1]];
+        syncLegacyAnnouncement(siteData);
+        saveLocalData();
+        populateAnnouncements();
+      });
+    });
+
+    list.querySelectorAll('.btn-edit-ev').forEach(btn => {
+      btn.addEventListener('click', () => openAnnouncementModal(parseInt(btn.getAttribute('data-idx'), 10)));
+    });
+
+    list.querySelectorAll('.btn-del-ev').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = parseInt(btn.getAttribute('data-idx'), 10);
+        if (confirm(`Удалить анонс «${siteData.announcements[i].title || 'Без названия'}»?`)) {
+          siteData.announcements.splice(i, 1);
+          syncLegacyAnnouncement(siteData);
+          saveLocalData();
+          populateAnnouncements();
+          showToast('Анонс удалён.');
+        }
+      });
+    });
   }
 
   function updateEnabledText(val) {
@@ -1703,6 +1894,76 @@
     }
   }
 
+  function renderAnnouncementLinks(links) {
+    const container = document.getElementById('announcementLinksList');
+    container.innerHTML = '';
+    links.forEach((link, idx) => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:.55rem;align-items:center;background:rgba(255,255,255,0.03);padding:.5rem;border-radius:8px;border:1px solid rgba(243,195,76,0.2);flex-wrap:wrap;';
+      row.innerHTML = `
+        <input type="text" class="form-control" style="flex:2;min-width:130px;padding:.55rem .75rem;" placeholder="Текст кнопки" value="${escapeHtml(link.label || '')}" data-idx="${idx}" data-field="label">
+        <input type="text" class="form-control" style="flex:3;min-width:160px;padding:.55rem .75rem;" placeholder="URL / Ссылка" value="${escapeHtml(link.url || '')}" data-idx="${idx}" data-field="url">
+        <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;color:#ddd;margin:0;cursor:pointer;white-space:nowrap;">
+          <input type="checkbox" ${link.primary ? 'checked' : ''} data-idx="${idx}" data-field="primary"> Главная
+        </label>
+        <button type="button" class="btn-admin btn-admin-danger" data-remove="${idx}" style="padding:.35rem .55rem;">✕</button>
+      `;
+      container.appendChild(row);
+    });
+
+    container.querySelectorAll('button[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-remove'), 10);
+        editingAnnouncementLinks.splice(idx, 1);
+        renderAnnouncementLinks(editingAnnouncementLinks);
+      });
+    });
+
+    container.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const idx = parseInt(inp.getAttribute('data-idx'), 10);
+        const fld = inp.getAttribute('data-field');
+        if (fld === 'primary') editingAnnouncementLinks[idx].primary = inp.checked;
+        else editingAnnouncementLinks[idx][fld] = inp.value;
+      });
+    });
+  }
+
+  function openAnnouncementModal(idx = -1) {
+    if (idx < 0 && Array.isArray(siteData.announcements) && siteData.announcements.length >= MAX_ANNOUNCEMENTS) {
+      showToast(`Максимум ${MAX_ANNOUNCEMENTS} анонса. Удалите один из существующих, чтобы добавить новый.`, false);
+      return;
+    }
+    const isEdit = idx >= 0;
+    const ev = isEdit ? siteData.announcements[idx] : {
+      enabled: true,
+      badge: 'Upcoming Event',
+      title: '',
+      date: '',
+      text: '',
+      posterUrl: '',
+      links: [{ label: 'Get Tickets / RSVP', url: '#contact', primary: true }]
+    };
+
+    document.getElementById('announcementModalTitle').textContent = isEdit ? 'Редактировать анонс' : 'Добавить новый анонс';
+    document.getElementById('editAnnouncementId').value = isEdit ? idx : '';
+    document.getElementById('announcementEnabled').checked = ev.enabled !== false;
+    updateEnabledText(ev.enabled !== false);
+    document.getElementById('announcementBadge').value = ev.badge || '';
+    document.getElementById('announcementTitle').value = ev.title || '';
+    document.getElementById('announcementDate').value = ev.date || '';
+    document.getElementById('announcementText').value = ev.text || '';
+    document.getElementById('announcementPosterUrl').value = ev.posterUrl || '';
+    updatePosterPreview(ev.posterUrl || '');
+    showOptBadge('posterOptStatus', null);
+
+    editingAnnouncementLinks = Array.isArray(ev.links) ? JSON.parse(JSON.stringify(ev.links)) : [];
+    renderAnnouncementLinks(editingAnnouncementLinks);
+    openModal('announcementModal');
+  }
+
+  document.getElementById('btnOpenAddAnnouncementModal').addEventListener('click', () => openAnnouncementModal(-1));
+
   document.getElementById('announcementPosterUrl').addEventListener('input', e => {
     updatePosterPreview(e.target.value.trim());
   });
@@ -1719,11 +1980,11 @@
     if (!file) return;
     try {
       const info = await optimizeImageFile(file, {
-        maxWidth: 1000,
-        maxHeight: 1250,
+        maxWidth: 900,
+        maxHeight: 1125,
         squareCrop: false,
-        quality: 0.82,
-        targetMaxBytes: 220 * 1024,
+        quality: 0.80,
+        targetMaxBytes: 140 * 1024,
         allowSvg: true,
         preferAlpha: false
       });
@@ -1738,58 +1999,48 @@
     }
   });
 
-  function renderAnnouncementLinks(links) {
-    const container = document.getElementById('announcementLinksList');
-    container.innerHTML = '';
-    links.forEach((link, idx) => {
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex;gap:.75rem;align-items:center;background:rgba(255,255,255,0.03);padding:.5rem;border-radius:8px;border:1px solid rgba(243,195,76,0.2);flex-wrap:wrap;';
-      row.innerHTML = `
-        <input type="text" class="form-control" style="flex:2;min-width:140px;" placeholder="Текст кнопки" value="${escapeHtml(link.label || '')}" data-idx="${idx}" data-field="label">
-        <input type="text" class="form-control" style="flex:3;min-width:180px;" placeholder="URL / Ссылка" value="${escapeHtml(link.url || '')}" data-idx="${idx}" data-field="url">
-        <label style="display:flex;align-items:center;gap:.35rem;font-size:.8rem;color:#ddd;margin:0;cursor:pointer;white-space:nowrap;">
-          <input type="checkbox" ${link.primary ? 'checked' : ''} data-idx="${idx}" data-field="primary"> Главная
-        </label>
-        <button type="button" class="btn-admin btn-admin-danger" data-remove="${idx}" style="padding:.4rem .6rem;">✕</button>
-      `;
-      container.appendChild(row);
-    });
-
-    container.querySelectorAll('button[data-remove]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.getAttribute('data-remove'), 10);
-        siteData.announcement.links.splice(idx, 1);
-        renderAnnouncementLinks(siteData.announcement.links);
-      });
-    });
-
-    container.querySelectorAll('input').forEach(inp => {
-      inp.addEventListener('input', () => {
-        const idx = parseInt(inp.getAttribute('data-idx'), 10);
-        const fld = inp.getAttribute('data-field');
-        if (fld === 'primary') siteData.announcement.links[idx].primary = inp.checked;
-        else siteData.announcement.links[idx][fld] = inp.value;
-      });
-    });
-  }
-
   document.getElementById('btnAddAnnouncementLink').addEventListener('click', () => {
-    if (!siteData.announcement) siteData.announcement = {};
-    if (!Array.isArray(siteData.announcement.links)) siteData.announcement.links = [];
-    siteData.announcement.links.push({ label: 'Купить билеты', url: '#contact', primary: siteData.announcement.links.length === 0 });
-    renderAnnouncementLinks(siteData.announcement.links);
+    editingAnnouncementLinks.push({ label: 'Get Tickets', url: '#contact', primary: editingAnnouncementLinks.length === 0 });
+    renderAnnouncementLinks(editingAnnouncementLinks);
   });
 
-  document.getElementById('btnSaveAnnouncements').addEventListener('click', () => {
-    if (!siteData.announcement) siteData.announcement = {};
-    siteData.announcement.enabled = document.getElementById('announcementEnabled').checked;
-    siteData.announcement.badge = document.getElementById('announcementBadge').value.trim();
-    siteData.announcement.title = document.getElementById('announcementTitle').value.trim();
-    siteData.announcement.date = document.getElementById('announcementDate').value.trim();
-    siteData.announcement.text = document.getElementById('announcementText').value.trim();
-    siteData.announcement.posterUrl = document.getElementById('announcementPosterUrl').value.trim();
+  document.getElementById('announcementForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const idxVal = document.getElementById('editAnnouncementId').value;
+    const isEdit = idxVal !== '';
+    const idx = isEdit ? parseInt(idxVal, 10) : -1;
+
+    if (!isEdit && siteData.announcements.length >= MAX_ANNOUNCEMENTS) {
+      showToast(`Максимум ${MAX_ANNOUNCEMENTS} анонса.`, false);
+      return;
+    }
+
+    const cleanLinks = editingAnnouncementLinks
+      .map(l => ({ label: (l.label || '').trim(), url: (l.url || '').trim(), primary: !!l.primary }))
+      .filter(l => l.label || l.url);
+
+    const payload = {
+      id: isEdit ? (siteData.announcements[idx].id || 'event-' + Date.now()) : 'event-' + Date.now(),
+      enabled: document.getElementById('announcementEnabled').checked,
+      badge: document.getElementById('announcementBadge').value.trim(),
+      title: document.getElementById('announcementTitle').value.trim(),
+      date: document.getElementById('announcementDate').value.trim(),
+      text: document.getElementById('announcementText').value.trim(),
+      posterUrl: document.getElementById('announcementPosterUrl').value.trim(),
+      links: cleanLinks
+    };
+
+    if (isEdit) {
+      siteData.announcements[idx] = payload;
+    } else {
+      siteData.announcements.push(payload);
+    }
+
+    syncLegacyAnnouncement(siteData);
     saveLocalData();
-    showToast('✓ Настройки анонса успешно сохранены локально!');
+    populateAnnouncements();
+    closeModal('announcementModal');
+    showToast(isEdit ? '✓ Анонс обновлён!' : '✓ Новый анонс добавлен!');
   });
 
   // ================= 2. PROJECTS =================
