@@ -709,7 +709,7 @@ main h2:not(.sr-only) {
   height: auto;
   object-fit: contain;
   display: block;
-  transform: scale(var(--logo-scale, 1));
+  transform: translate(var(--logo-x, 0px), var(--logo-y, 0px)) scale(var(--logo-scale, 1));
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35));
 }
 .sponsor-card__stage--light .sponsor-card__logo {

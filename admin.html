@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <title>Leprechaun Lab – Панель администратора</title>
 <link rel="stylesheet" href="css/style.css?v=22">
-<link rel="stylesheet" href="css/extras.css?v=33">
+<link rel="stylesheet" href="css/extras.css?v=36">
 <style>
   /* Admin Panel Dedicated Styles */
   :root {
@@ -1006,6 +1006,19 @@
             <span class="slider-val" id="sponsorLogoScaleVal">100%</span>
           </div>
           <div class="slider-row">
+            <span>Сдвиг X (←/→)</span>
+            <input type="range" id="sponsorLogoX" min="-60" max="60" step="1" value="0">
+            <span class="slider-val" id="sponsorLogoXVal">0 px</span>
+          </div>
+          <div class="slider-row">
+            <span>Сдвиг Y (↑/↓)</span>
+            <input type="range" id="sponsorLogoY" min="-40" max="40" step="1" value="0">
+            <span class="slider-val" id="sponsorLogoYVal">0 px</span>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="button" class="db-status-link" id="btnResetSponsorPos">Сбросить позицию и размер</button>
+          </div>
+          <div class="slider-row">
             <span>Яркость фона</span>
             <input type="range" id="sponsorBgLightness" class="range-lightness" min="4" max="98" step="1" value="6">
             <span class="slider-val" id="sponsorBgLightnessVal">6%</span>
@@ -1914,11 +1927,15 @@
     const img = document.getElementById('sponsorPreviewImg');
     const badgeEl = document.getElementById('sponsorPreviewBadge');
     const scale = parseInt(document.getElementById('sponsorLogoScale').value, 10) || 100;
+    const offX = parseInt(document.getElementById('sponsorLogoX').value, 10) || 0;
+    const offY = parseInt(document.getElementById('sponsorLogoY').value, 10) || 0;
     const l = parseInt(document.getElementById('sponsorBgLightness').value, 10);
     const h = parseInt(document.getElementById('sponsorBgHue').value, 10);
     const s = parseInt(document.getElementById('sponsorBgSat').value, 10);
 
     document.getElementById('sponsorLogoScaleVal').textContent = scale + '%';
+    document.getElementById('sponsorLogoXVal').textContent = (offX > 0 ? '+' : '') + offX + ' px';
+    document.getElementById('sponsorLogoYVal').textContent = (offY > 0 ? '+' : '') + offY + ' px';
     document.getElementById('sponsorBgLightnessVal').textContent = l + '%';
     document.getElementById('sponsorBgHueVal').textContent = h + '°';
     document.getElementById('sponsorBgSatVal').textContent = s + '%';
@@ -1926,7 +1943,7 @@
     const bg = computeSponsorStageBg(h, s, l);
     wrap.style.background = bg || 'radial-gradient(circle at 50% 48%, rgba(243, 195, 76, .16), rgba(10, 10, 11, .98) 72%)';
     wrap.classList.toggle('sponsor-stage-preview--light', l >= 58);
-    img.style.transform = `scale(${(scale / 100).toFixed(2)})`;
+    img.style.transform = `translate(${offX}px, ${offY}px) scale(${(scale / 100).toFixed(2)})`;
     if (badgeEl) {
       badgeEl.textContent = document.getElementById('sponsorBadge').value.trim() || 'Official Partner';
     }
@@ -1950,9 +1967,16 @@
     updateSponsorStagePreview();
   }
 
-  ['sponsorLogoScale', 'sponsorBgLightness', 'sponsorBgHue', 'sponsorBgSat', 'sponsorBadge'].forEach(id => {
+  ['sponsorLogoScale', 'sponsorLogoX', 'sponsorLogoY', 'sponsorBgLightness', 'sponsorBgHue', 'sponsorBgSat', 'sponsorBadge'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', updateSponsorStagePreview);
+  });
+
+  document.getElementById('btnResetSponsorPos').addEventListener('click', () => {
+    document.getElementById('sponsorLogoScale').value = 100;
+    document.getElementById('sponsorLogoX').value = 0;
+    document.getElementById('sponsorLogoY').value = 0;
+    updateSponsorStagePreview();
   });
 
   const BG_PRESETS = {
@@ -2047,6 +2071,8 @@
     document.getElementById('sponsorWebsite').value = s.website || '';
     document.getElementById('sponsorLogo').value = s.logo || '';
     document.getElementById('sponsorLogoScale').value = typeof s.logoScale === 'number' ? s.logoScale : 100;
+    document.getElementById('sponsorLogoX').value = typeof s.logoOffsetX === 'number' ? s.logoOffsetX : 0;
+    document.getElementById('sponsorLogoY').value = typeof s.logoOffsetY === 'number' ? s.logoOffsetY : 0;
     document.getElementById('sponsorBgLightness').value = typeof s.stageBgLightness === 'number' ? s.stageBgLightness : 6;
     document.getElementById('sponsorBgHue').value = typeof s.stageBgHue === 'number' ? s.stageBgHue : 38;
     document.getElementById('sponsorBgSat').value = typeof s.stageBgSat === 'number' ? s.stageBgSat : 12;
@@ -2072,6 +2098,8 @@
     const website = isPlaceholder ? '' : document.getElementById('sponsorWebsite').value.trim();
     const logo = isPlaceholder ? '' : document.getElementById('sponsorLogo').value.trim();
     const logoScale = isPlaceholder ? 100 : (parseInt(document.getElementById('sponsorLogoScale').value, 10) || 100);
+    const logoOffsetX = isPlaceholder ? 0 : (parseInt(document.getElementById('sponsorLogoX').value, 10) || 0);
+    const logoOffsetY = isPlaceholder ? 0 : (parseInt(document.getElementById('sponsorLogoY').value, 10) || 0);
     const stageBgLightness = isPlaceholder ? 6 : parseInt(document.getElementById('sponsorBgLightness').value, 10);
     const stageBgHue = isPlaceholder ? 38 : parseInt(document.getElementById('sponsorBgHue').value, 10);
     const stageBgSat = isPlaceholder ? 12 : parseInt(document.getElementById('sponsorBgSat').value, 10);
@@ -2087,6 +2115,8 @@
       website,
       logo,
       logoScale,
+      logoOffsetX,
+      logoOffsetY,
       stageBg,
       stageBgLightness,
       stageBgHue,

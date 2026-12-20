@@ -245,8 +245,10 @@
         const logoScale = (typeof s.logoScale === 'number' && s.logoScale >= 40 && s.logoScale <= 200)
           ? (s.logoScale / 100).toFixed(2)
           : '1';
+        const logoX = typeof s.logoOffsetX === 'number' ? Math.max(-80, Math.min(80, s.logoOffsetX)) : 0;
+        const logoY = typeof s.logoOffsetY === 'number' ? Math.max(-60, Math.min(60, s.logoOffsetY)) : 0;
         const logoHtml = s.logo
-          ? `<img class="sponsor-card__logo" style="--logo-scale:${logoScale};" src="${escapeHtml(s.logo)}" width="240" height="240" alt="${escapeHtml(s.name)} Logo" loading="lazy">`
+          ? `<img class="sponsor-card__logo" style="--logo-x:${logoX}px;--logo-y:${logoY}px;--logo-scale:${logoScale};" src="${escapeHtml(s.logo)}" width="240" height="240" alt="${escapeHtml(s.name)} Logo" loading="lazy">`
           : `<div class="sponsor-card__placeholder-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg></div>`;
         const hasWebsite = s.website && s.website !== '#';
         const stageLightness = typeof s.stageBgLightness === 'number' ? s.stageBgLightness : 6;
