@@ -615,9 +615,14 @@ main h2:not(.sr-only) {
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: 100%;
+  max-width: 53.5rem;
   margin: 0 auto;
   border-radius: 14px;
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .sponsors-carousel {
+    max-width: 36rem;
+  }
 }
 .sponsors-slider {
   display: flex !important;
@@ -633,19 +638,15 @@ main h2:not(.sr-only) {
   min-width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.125rem;
   padding: .65rem .25rem 1rem;
-  align-items: stretch;
 }
 .sponsors-slide--single {
   display: flex !important;
   justify-content: center !important;
-}
-.sponsors-slide--single .sponsor-card {
-  width: calc(33.333% - 0.85rem);
-  max-width: 18rem;
 }
 .sponsors-dots {
   display: flex;
@@ -656,21 +657,25 @@ main h2:not(.sr-only) {
   flex-wrap: wrap;
 }
 
-/* Sponsor Card Styling — "Monolith Showcase" */
+/* Sponsor Card Styling — Fixed-Size "Monolith Showcase" (6:5 landscape, +20% wider than tall) */
 .sponsor-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  flex: 0 0 auto;
+  width: 264px;
+  min-width: 264px;
+  max-width: 264px;
+  height: 220px;
+  min-height: 220px;
+  max-height: 220px;
   border: 1px solid rgba(243, 195, 76, .28);
-  border-radius: 16px;
+  border-radius: 15px;
   background: #11100e;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .55);
   overflow: hidden;
-  transition: border-color .28s ease, box-shadow .28s ease, transform .28s ease;
+  transition: border-color .28s ease, box-shadow .28s ease;
   box-sizing: border-box;
-  height: 100%;
-  width: 100%;
-  max-width: 100%;
   text-align: left;
 }
 .sponsor-card:hover {
@@ -687,8 +692,9 @@ main h2:not(.sr-only) {
 }
 .sponsor-card__stage {
   position: relative;
-  height: 152px;
-  padding: 2.35rem 1.25rem 1.05rem;
+  flex: 0 0 134px;
+  height: 134px;
+  padding: 2rem .9rem .75rem;
   background: radial-gradient(circle at 50% 48%, rgba(243, 195, 76, .16), rgba(10, 10, 11, .98) 72%);
   border-bottom: 1px solid rgba(243, 195, 76, .14);
   display: flex;
@@ -700,28 +706,28 @@ main h2:not(.sr-only) {
 .sponsor-card--placeholder .sponsor-card__stage {
   background: radial-gradient(circle at 50% 48%, rgba(243, 195, 76, .06), rgba(10, 10, 11, .92) 72%);
   flex-direction: column;
-  gap: .5rem;
+  gap: .4rem;
 }
 .sponsor-card__stage-badges {
   position: absolute;
-  top: .75rem;
-  left: .85rem;
-  right: .85rem;
+  top: .55rem;
+  left: .65rem;
+  right: .65rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .4rem;
+  gap: .35rem;
   pointer-events: none;
 }
 .sponsor-card .sponsor-badge {
-  font-size: .66rem;
-  padding: .22rem .6rem;
+  font-size: .58rem;
+  padding: .18rem .48rem;
   border-radius: 999px;
   border: 1px solid rgba(243, 195, 76, .5);
   background: rgba(243, 195, 76, .12);
   color: #f6cf5d;
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: .05em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -731,8 +737,8 @@ main h2:not(.sr-only) {
   color: #c7b272;
 }
 .sponsor-card .sponsor-stars {
-  font-size: .66rem;
-  padding: .22rem .55rem;
+  font-size: .58rem;
+  padding: .18rem .46rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, .14);
   background: rgba(255, 255, 255, .05);
@@ -752,7 +758,7 @@ main h2:not(.sr-only) {
 }
 .sponsor-card__logo {
   max-width: 82%;
-  max-height: 86px;
+  max-height: 76px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -767,61 +773,70 @@ main h2:not(.sr-only) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .45rem;
+  gap: .38rem;
   color: rgba(243, 195, 76, .7);
 }
 .sponsor-card__placeholder-icon .ico {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   margin: 0;
   opacity: .8;
 }
 .sponsor-card__placeholder-caption {
-  font-size: .7rem;
-  letter-spacing: .12em;
+  font-size: .64rem;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: #9c9689;
   font-weight: 600;
 }
 .sponsor-card__footer {
-  padding: 1.05rem 1.2rem 1.15rem;
+  flex: 0 0 86px;
+  height: 86px;
+  padding: .62rem .8rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .85rem;
+  gap: .6rem;
   background: rgba(17, 15, 12, .96);
-  flex: 1;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .sponsor-card__meta {
   min-width: 0;
   flex: 1;
 }
 .sponsor-card__name {
-  font-size: 1rem;
+  font-size: .88rem;
   font-weight: 700;
   color: #ffffff;
-  margin: 0 0 .2rem;
-  line-height: 1.25;
+  margin: 0 0 .14rem;
+  line-height: 1.24;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .sponsor-card__tag {
   color: #a8a296;
-  font-size: .8rem;
+  font-size: .72rem;
   font-weight: 500;
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .sponsor-card__role {
   color: #d8b96a;
-  font-size: .75rem;
-  line-height: 1.35;
-  margin: .28rem 0 0;
+  font-size: .68rem;
+  line-height: 1.3;
+  margin: .16rem 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .sponsor-card__action {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(243, 195, 76, .5);
   background: rgba(243, 195, 76, .06);
@@ -830,7 +845,7 @@ main h2:not(.sr-only) {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  font-size: 1.05rem;
+  font-size: .95rem;
   font-weight: 700;
   line-height: 1;
   flex-shrink: 0;
@@ -847,31 +862,88 @@ main h2:not(.sr-only) {
   color: #120f07;
 }
 
-/* Mobile fine-tuning for sponsors (Monolith Showcase) */
-@media (max-width: 47.99rem) {
-  .sponsors-slide {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .7rem;
+/* Large phones / small tablets (480px–767px): 2 fixed cards side-by-side (210x175, 6:5) */
+@media (min-width: 30rem) and (max-width: 47.99rem) {
+  .sponsors-carousel {
+    max-width: 28.5rem;
   }
-  .sponsors-slide--single .sponsor-card {
-    width: calc(50% - 0.35rem);
-    max-width: 14rem;
+  .sponsors-slide {
+    gap: .8rem;
+    padding: .55rem .2rem .9rem;
   }
   .sponsor-card {
+    width: 210px;
+    min-width: 210px;
+    max-width: 210px;
+    height: 175px;
+    min-height: 175px;
+    max-height: 175px;
     border-radius: 14px;
   }
   .sponsor-card__stage {
-    height: 118px;
-    padding: 1.85rem .65rem .75rem;
+    flex: 0 0 105px;
+    height: 105px;
+    padding: 1.7rem .65rem .55rem;
+  }
+  .sponsor-card .sponsor-stars {
+    display: none;
+  }
+  .sponsor-card__logo {
+    max-height: 58px;
+  }
+  .sponsor-card__footer {
+    flex: 0 0 70px;
+    height: 70px;
+    padding: .5rem .65rem;
+    gap: .45rem;
+  }
+  .sponsor-card__name {
+    font-size: .82rem;
+  }
+  .sponsor-card__tag {
+    font-size: .68rem;
+  }
+  .sponsor-card__role {
+    display: none;
+  }
+  .sponsor-card__action {
+    width: 30px;
+    height: 30px;
+    font-size: .88rem;
+  }
+}
+
+/* Standard mobile (< 480px): 2 fixed cards side-by-side (156x130, 6:5) */
+@media (max-width: 29.99rem) {
+  .sponsors-carousel {
+    max-width: 21.5rem;
+  }
+  .sponsors-slide {
+    gap: .625rem;
+    padding: .5rem 0 .85rem;
+  }
+  .sponsor-card {
+    width: 156px;
+    min-width: 156px;
+    max-width: 156px;
+    height: 130px;
+    min-height: 130px;
+    max-height: 130px;
+    border-radius: 12px;
+  }
+  .sponsor-card__stage {
+    flex: 0 0 78px;
+    height: 78px;
+    padding: 1.45rem .45rem .4rem;
   }
   .sponsor-card__stage-badges {
-    top: .5rem;
-    left: .55rem;
-    right: .55rem;
+    top: .4rem;
+    left: .45rem;
+    right: .45rem;
   }
   .sponsor-card .sponsor-badge {
-    font-size: .56rem;
-    padding: .16rem .46rem;
+    font-size: .5rem;
+    padding: .12rem .38rem;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -881,26 +953,35 @@ main h2:not(.sr-only) {
   }
   .sponsor-card__logo {
     max-width: 82%;
-    max-height: 62px;
+    max-height: 44px;
+  }
+  .sponsor-card__placeholder-icon .ico {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+  .sponsor-card__placeholder-caption {
+    font-size: .54rem;
   }
   .sponsor-card__footer {
-    padding: .75rem .7rem .85rem;
-    gap: .5rem;
-    align-items: flex-end;
+    flex: 0 0 52px;
+    height: 52px;
+    padding: .38rem .48rem;
+    gap: .35rem;
   }
   .sponsor-card__name {
-    font-size: .84rem;
+    font-size: .74rem;
+    margin-bottom: .08rem;
   }
   .sponsor-card__tag {
-    font-size: .71rem;
+    font-size: .62rem;
   }
   .sponsor-card__role {
     display: none;
   }
   .sponsor-card__action {
-    width: 30px;
-    height: 30px;
-    font-size: .9rem;
+    width: 26px;
+    height: 26px;
+    font-size: .8rem;
   }
 }
 

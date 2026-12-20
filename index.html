@@ -7,7 +7,7 @@
 <title>Leprechaun Lab – Events &amp; Production in Ireland</title>
 <meta name="description" content="Leprechaun Lab organises music events and provides DJ sets, sound, lighting and technical production in Ireland. Partner with us as a sponsor, artist or venue.">
 <link rel="stylesheet" href="css/style.css?v=22">
-<link rel="stylesheet" href="css/extras.css?v=40">
+<link rel="stylesheet" href="css/extras.css?v=41">
 </head>
 <body>
 
@@ -987,7 +987,7 @@
     };
   })();
 
-  // Partners & Sponsors Carousel (3 cards visible on desktop/tablet, 2 on mobile)
+  // Partners & Sponsors Carousel (3 cards visible on desktop, 2 on tablet and mobile)
   (function initSponsorsCarousel() {
     const slider = document.getElementById('sponsorsSlider');
     const prevBtn = document.getElementById('prevSponsors');
@@ -1041,8 +1041,7 @@
     function buildSlides() {
       const mode = getMode();
       currentMode = mode;
-      let perPage = 3;
-      if (mode === 'mobile') perPage = 2;
+      let perPage = mode === 'desktop' ? 3 : 2;
 
       totalSlides = Math.ceil(cards.length / perPage);
       if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
