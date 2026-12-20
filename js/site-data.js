@@ -242,12 +242,18 @@
           </div>
         `;
       } else {
+        const logoScale = (typeof s.logoScale === 'number' && s.logoScale >= 40 && s.logoScale <= 200)
+          ? (s.logoScale / 100).toFixed(2)
+          : '1';
         const logoHtml = s.logo
-          ? `<img class="sponsor-card__logo" src="${escapeHtml(s.logo)}" width="240" height="240" alt="${escapeHtml(s.name)} Logo" loading="lazy">`
+          ? `<img class="sponsor-card__logo" style="--logo-scale:${logoScale};" src="${escapeHtml(s.logo)}" width="240" height="240" alt="${escapeHtml(s.name)} Logo" loading="lazy">`
           : `<div class="sponsor-card__placeholder-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg></div>`;
         const hasWebsite = s.website && s.website !== '#';
+        const stageLightness = typeof s.stageBgLightness === 'number' ? s.stageBgLightness : 6;
+        const isLightStage = stageLightness >= 58;
+        const stageStyle = s.stageBg ? ` style="background:${escapeHtml(s.stageBg)};"` : '';
         article.innerHTML = `
-          <div class="sponsor-card__stage">
+          <div class="sponsor-card__stage${isLightStage ? ' sponsor-card__stage--light' : ''}"${stageStyle}>
             <div class="sponsor-card__stage-badges">
               <span class="sponsor-badge">${escapeHtml(s.badge || 'Official Partner')}</span>
               ${s.stars ? `<span class="sponsor-stars">${escapeHtml(s.stars)}</span>` : ''}

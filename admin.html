@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <title>Leprechaun Lab – Панель администратора</title>
 <link rel="stylesheet" href="css/style.css?v=22">
-<link rel="stylesheet" href="css/extras.css?v=31">
+<link rel="stylesheet" href="css/extras.css?v=33">
 <style>
   /* Admin Panel Dedicated Styles */
   :root {
@@ -353,6 +353,144 @@
     background: rgba(34, 197, 94, 0.12);
     border: 1px solid rgba(34, 197, 94, 0.35);
     color: #86efac;
+  }
+  .editor-controls-box {
+    margin-top: .85rem;
+    padding: .85rem 1rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(243, 195, 76, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+  }
+  .slider-row {
+    display: grid;
+    grid-template-columns: 118px 1fr 48px;
+    align-items: center;
+    gap: .65rem;
+    font-size: .78rem;
+    color: #cfc9bc;
+  }
+  .slider-row input[type="range"] {
+    width: 100%;
+    accent-color: #f3c34c;
+    cursor: pointer;
+    height: 6px;
+  }
+  .slider-row .slider-val {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    color: #f3c34c;
+    font-weight: 700;
+    font-size: .78rem;
+  }
+  .range-hue {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 8px !important;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55, #ff3b30);
+    outline: none;
+  }
+  .range-lightness {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 8px !important;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0a0a0b 0%, #66615a 50%, #ffffff 100%);
+    outline: none;
+  }
+  .bg-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    align-items: center;
+  }
+  .bg-preset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .28rem .6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 195, 76, 0.35);
+    background: rgba(14, 13, 11, 0.9);
+    color: #e5dfd3;
+    font-size: .74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .2s, transform .15s;
+  }
+  .bg-preset-btn:hover {
+    border-color: #f3c34c;
+    transform: translateY(-1px);
+  }
+  .bg-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    display: inline-block;
+  }
+  .sponsor-stage-preview {
+    position: relative;
+    width: 100%;
+    height: 136px;
+    border-radius: 14px;
+    border: 1px solid rgba(243, 195, 76, 0.45);
+    background: radial-gradient(circle at 50% 48%, rgba(243, 195, 76, .16), rgba(10, 10, 11, .98) 72%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.8rem 1rem .8rem;
+    box-sizing: border-box;
+    overflow: hidden;
+    margin-bottom: .75rem;
+  }
+  .sponsor-stage-preview img {
+    max-width: 82%;
+    max-height: 82px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform .15s ease;
+  }
+  .sponsor-stage-preview__badge {
+    position: absolute;
+    top: .6rem;
+    left: .75rem;
+    font-size: .64rem;
+    padding: .18rem .52rem;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 195, 76, .5);
+    background: rgba(243, 195, 76, .14);
+    color: #f6cf5d;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .sponsor-stage-preview--light .sponsor-stage-preview__badge {
+    background: rgba(14, 13, 11, .86);
+    border-color: rgba(14, 13, 11, .9);
+    color: #f6cf5d;
+  }
+  .artist-portrait-preview {
+    position: relative;
+    width: 132px;
+    height: 165px;
+    border-radius: 14px;
+    border: 1.5px solid var(--gold);
+    background: radial-gradient(circle at 50% 34%, rgba(243, 195, 76, .16), #12100d 55%, #09090b 100%);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .artist-portrait-preview__grad {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 45%, rgba(10, 10, 11, .88) 100%);
   }
   .db-status-bar {
     display: flex;
@@ -837,25 +975,53 @@
         <input type="url" id="sponsorWebsite" class="form-control" placeholder="https://example.com/">
       </div>
       <div class="form-group" id="sponsorLogoGroup">
-        <label>Логотип спонсора</label>
-        <div class="upload-preview-row">
-          <div class="avatar-preview-circle avatar-preview-circle--logo" id="sponsorPreviewWrap">
-            <img id="sponsorPreviewImg" src="" alt="Превью логотипа" style="display:none;">
-            <span id="sponsorPreviewPlaceholder" style="color:var(--gold);font-size:1.3rem;">♛</span>
+        <label>Логотип, масштаб и фон сцены (Monolith Showcase)</label>
+        <div class="sponsor-stage-preview" id="sponsorPreviewWrap">
+          <span class="sponsor-stage-preview__badge" id="sponsorPreviewBadge">Official Partner</span>
+          <img id="sponsorPreviewImg" src="" alt="Превью логотипа" style="display:none;">
+          <span id="sponsorPreviewPlaceholder" style="color:var(--gold);font-size:1.5rem;">♛</span>
+        </div>
+        <input type="text" id="sponsorLogo" class="form-control" placeholder="URL логотипа (например: images/sponsor-longcourt.svg)">
+        <div style="margin-top:.65rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+          <label class="btn-admin" style="margin:0;cursor:pointer;white-space:nowrap;">
+            Загрузить логотип
+            <input type="file" id="sponsorFileInput" accept="image/*,.svg" style="display:none;">
+          </label>
+          <button type="button" class="btn-admin btn-admin-danger" id="btnClearSponsorLogo" style="display:none;">Очистить</button>
+        </div>
+        <div id="sponsorOptStatus" style="display:none;"></div>
+
+        <div class="editor-controls-box">
+          <div class="bg-presets">
+            <span style="font-size:.75rem;color:#9c978c;margin-right:.25rem;">Быстрый фон:</span>
+            <button type="button" class="bg-preset-btn" data-bg-preset="dark"><span class="bg-swatch" style="background:#0d0c0a;"></span>Тёмный</button>
+            <button type="button" class="bg-preset-btn" data-bg-preset="graphite"><span class="bg-swatch" style="background:#2b2924;"></span>Графит</button>
+            <button type="button" class="bg-preset-btn" data-bg-preset="ivory"><span class="bg-swatch" style="background:#f2eee6;"></span>Светлый</button>
+            <button type="button" class="bg-preset-btn" data-bg-preset="white"><span class="bg-swatch" style="background:#ffffff;"></span>Белый</button>
+            <button type="button" class="bg-preset-btn" data-bg-preset="gold"><span class="bg-swatch" style="background:#d9b14a;"></span>Золотой</button>
           </div>
-          <div style="flex:1;min-width:210px;">
-            <input type="text" id="sponsorLogo" class="form-control" placeholder="URL логотипа (например: images/sponsor-longcourt.svg)">
-            <div style="margin-top:.65rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
-              <label class="btn-admin" style="margin:0;cursor:pointer;white-space:nowrap;">
-                Загрузить логотип
-                <input type="file" id="sponsorFileInput" accept="image/*,.svg" style="display:none;">
-              </label>
-              <button type="button" class="btn-admin btn-admin-danger" id="btnClearSponsorLogo" style="display:none;">Очистить</button>
-            </div>
-            <div id="sponsorOptStatus" style="display:none;"></div>
-            <div class="hint">SVG сохраняется без потерь; PNG/JPG/WebP автоматически сжимаются до 256×256 px (сохраняя прозрачность).</div>
+          <div class="slider-row">
+            <span>Размер логотипа</span>
+            <input type="range" id="sponsorLogoScale" min="40" max="180" step="2" value="100">
+            <span class="slider-val" id="sponsorLogoScaleVal">100%</span>
+          </div>
+          <div class="slider-row">
+            <span>Яркость фона</span>
+            <input type="range" id="sponsorBgLightness" class="range-lightness" min="4" max="98" step="1" value="6">
+            <span class="slider-val" id="sponsorBgLightnessVal">6%</span>
+          </div>
+          <div class="slider-row">
+            <span>Цвет (оттенок)</span>
+            <input type="range" id="sponsorBgHue" class="range-hue" min="0" max="360" step="1" value="38">
+            <span class="slider-val" id="sponsorBgHueVal">38°</span>
+          </div>
+          <div class="slider-row">
+            <span>Насыщенность</span>
+            <input type="range" id="sponsorBgSat" min="0" max="75" step="1" value="12">
+            <span class="slider-val" id="sponsorBgSatVal">12%</span>
           </div>
         </div>
+        <div class="hint">Для чёрных логотипов (например, Print Point) сдвиньте «Яркость фона» вправо или нажмите «Светлый» / «Белый». SVG сохраняется без потерь; PNG/JPG автоматически сжимаются в WebP.</div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:1rem;margin-top:2rem;">
         <button type="button" class="btn-admin" onclick="closeModal('sponsorModal')">Отмена</button>
@@ -888,13 +1054,15 @@
         <div class="hint">Можно вставить полную ссылку или просто @никнейм.</div>
       </div>
       <div class="form-group" id="artistAvatarGroup">
-        <label>Портрет артиста (авто-оптимизация 4:5)</label>
-        <div class="upload-preview-row">
-          <div class="avatar-preview-circle" id="artistPreviewWrap" style="border-radius:12px;width:68px;height:85px;">
-            <img id="artistPreviewImg" src="" alt="Превью портрета" style="display:none;object-position:center 22%;">
-            <span id="artistPreviewPlaceholder" style="color:var(--gold);font-size:1.3rem;">🎧</span>
+        <label>Портрет артиста (кадрирование 4:5 + умное сжатие)</label>
+        <div class="upload-preview-row" style="align-items:flex-start;">
+          <div class="artist-portrait-preview" id="artistPreviewWrap">
+            <canvas id="artistCropCanvas" width="480" height="600" style="width:100%;height:100%;display:none;"></canvas>
+            <img id="artistPreviewImg" src="" alt="Превью портрета" style="width:100%;height:100%;object-fit:cover;object-position:center 22%;display:none;">
+            <span id="artistPreviewPlaceholder" style="color:var(--gold);font-size:1.5rem;">🎧</span>
+            <div class="artist-portrait-preview__grad"></div>
           </div>
-          <div style="flex:1;min-width:210px;">
+          <div style="flex:1;min-width:220px;">
             <input type="text" id="artistAvatar" class="form-control" placeholder="URL фото (например: images/artist-sandroo.svg)">
             <div style="margin-top:.65rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
               <label class="btn-admin" style="margin:0;cursor:pointer;white-space:nowrap;">
@@ -904,7 +1072,27 @@
               <button type="button" class="btn-admin btn-admin-danger" id="btnClearArtistAvatar" style="display:none;">Очистить</button>
             </div>
             <div id="artistOptStatus" style="display:none;"></div>
-            <div class="hint">Любое фото автоматически кадрируется в портрет 4:5 (до 480×600 px) и сжимается в WebP (~15–45 КБ) для идеальной чёткости и лёгкого веса сайта.</div>
+            <div class="editor-controls-box" id="artistCropControls" style="display:none;">
+              <div class="slider-row">
+                <span>Приближение</span>
+                <input type="range" id="artistZoom" min="100" max="260" step="2" value="100">
+                <span class="slider-val" id="artistZoomVal">100%</span>
+              </div>
+              <div class="slider-row">
+                <span>Сдвиг X (←/→)</span>
+                <input type="range" id="artistPanX" min="-50" max="50" step="1" value="0">
+                <span class="slider-val" id="artistPanXVal">0</span>
+              </div>
+              <div class="slider-row">
+                <span>Сдвиг Y (↑/↓)</span>
+                <input type="range" id="artistPanY" min="-50" max="50" step="1" value="0">
+                <span class="slider-val" id="artistPanYVal">0</span>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" class="db-status-link" id="btnResetArtistCrop">Сбросить приближение</button>
+              </div>
+            </div>
+            <div class="hint">Приблизьте и выровняйте портрет ползунками — при сохранении фото автоматически сжимается в 480×600 WebP (~15–45 КБ).</div>
           </div>
         </div>
       </div>
@@ -1647,8 +1835,9 @@
     sponsors.forEach((s, idx) => {
       const row = document.createElement('div');
       row.className = 'item-row';
+      const thumbBgStyle = s.stageBg ? `style="background:${escapeHtml(s.stageBg)};"` : '';
       const thumbHtml = (!s.isPlaceholder && s.logo)
-        ? `<img src="${escapeHtml(s.logo)}" class="item-thumb item-thumb--contain" alt="${escapeHtml(s.name)}" onerror="this.style.display='none'">`
+        ? `<img src="${escapeHtml(s.logo)}" class="item-thumb item-thumb--contain" ${thumbBgStyle} alt="${escapeHtml(s.name)}" onerror="this.style.display='none'">`
         : `<div class="item-thumb item-thumb--placeholder" aria-hidden="true">♛</div>`;
       const metaParts = [s.tag, s.website].filter(Boolean);
       row.innerHTML = `
@@ -1715,6 +1904,34 @@
     });
   }
 
+  function computeSponsorStageBg(h, s, l) {
+    if (l <= 8 && s <= 15) return '';
+    return `hsl(${h}, ${s}%, ${l}%)`;
+  }
+
+  function updateSponsorStagePreview() {
+    const wrap = document.getElementById('sponsorPreviewWrap');
+    const img = document.getElementById('sponsorPreviewImg');
+    const badgeEl = document.getElementById('sponsorPreviewBadge');
+    const scale = parseInt(document.getElementById('sponsorLogoScale').value, 10) || 100;
+    const l = parseInt(document.getElementById('sponsorBgLightness').value, 10);
+    const h = parseInt(document.getElementById('sponsorBgHue').value, 10);
+    const s = parseInt(document.getElementById('sponsorBgSat').value, 10);
+
+    document.getElementById('sponsorLogoScaleVal').textContent = scale + '%';
+    document.getElementById('sponsorBgLightnessVal').textContent = l + '%';
+    document.getElementById('sponsorBgHueVal').textContent = h + '°';
+    document.getElementById('sponsorBgSatVal').textContent = s + '%';
+
+    const bg = computeSponsorStageBg(h, s, l);
+    wrap.style.background = bg || 'radial-gradient(circle at 50% 48%, rgba(243, 195, 76, .16), rgba(10, 10, 11, .98) 72%)';
+    wrap.classList.toggle('sponsor-stage-preview--light', l >= 58);
+    img.style.transform = `scale(${(scale / 100).toFixed(2)})`;
+    if (badgeEl) {
+      badgeEl.textContent = document.getElementById('sponsorBadge').value.trim() || 'Official Partner';
+    }
+  }
+
   function updateSponsorLogoPreview(url) {
     const img = document.getElementById('sponsorPreviewImg');
     const ph = document.getElementById('sponsorPreviewPlaceholder');
@@ -1730,24 +1947,53 @@
       ph.style.display = 'block';
       clearBtn.style.display = 'none';
     }
+    updateSponsorStagePreview();
   }
+
+  ['sponsorLogoScale', 'sponsorBgLightness', 'sponsorBgHue', 'sponsorBgSat', 'sponsorBadge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateSponsorStagePreview);
+  });
+
+  const BG_PRESETS = {
+    dark: { h: 38, s: 12, l: 6 },
+    graphite: { h: 35, s: 10, l: 18 },
+    ivory: { h: 40, s: 22, l: 93 },
+    white: { h: 0, s: 0, l: 98 },
+    gold: { h: 43, s: 66, l: 58 }
+  };
+
+  document.querySelectorAll('[data-bg-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = BG_PRESETS[btn.getAttribute('data-bg-preset')];
+      if (!p) return;
+      document.getElementById('sponsorBgHue').value = p.h;
+      document.getElementById('sponsorBgSat').value = p.s;
+      document.getElementById('sponsorBgLightness').value = p.l;
+      updateSponsorStagePreview();
+    });
+  });
 
   function syncSponsorModalFields() {
     const isPh = document.getElementById('sponsorIsPlaceholder').checked;
     document.getElementById('sponsorStarsGroup').style.display = isPh ? 'none' : 'block';
     document.getElementById('sponsorWebsiteGroup').style.display = isPh ? 'none' : 'block';
     document.getElementById('sponsorLogoGroup').style.display = isPh ? 'none' : 'block';
+    const badgeInput = document.getElementById('sponsorBadge');
     if (isPh) {
       if (!document.getElementById('sponsorName').value.trim()) {
         document.getElementById('sponsorName').value = 'Become Our Sponsor';
       }
-      if (!document.getElementById('sponsorBadge').value.trim()) {
-        document.getElementById('sponsorBadge').value = 'Available Spot';
+      if (!badgeInput.value.trim() || badgeInput.value.trim() === 'Official Partner') {
+        badgeInput.value = 'Available Spot';
       }
       if (!document.getElementById('sponsorTag').value.trim()) {
         document.getElementById('sponsorTag').value = 'Support a cultural project';
       }
+    } else if (badgeInput.value.trim() === 'Available Spot') {
+      badgeInput.value = 'Official Partner';
     }
+    updateSponsorStagePreview();
   }
 
   document.getElementById('sponsorIsPlaceholder').addEventListener('change', syncSponsorModalFields);
@@ -1767,11 +2013,11 @@
     if (!file) return;
     try {
       const info = await optimizeImageFile(file, {
-        maxWidth: 256,
-        maxHeight: 256,
+        maxWidth: 320,
+        maxHeight: 220,
         squareCrop: false,
         quality: 0.85,
-        targetMaxBytes: 60 * 1024,
+        targetMaxBytes: 45 * 1024,
         allowSvg: true,
         preferAlpha: true
       });
@@ -1800,6 +2046,10 @@
     document.getElementById('sponsorRole').value = s.role || '';
     document.getElementById('sponsorWebsite').value = s.website || '';
     document.getElementById('sponsorLogo').value = s.logo || '';
+    document.getElementById('sponsorLogoScale').value = typeof s.logoScale === 'number' ? s.logoScale : 100;
+    document.getElementById('sponsorBgLightness').value = typeof s.stageBgLightness === 'number' ? s.stageBgLightness : 6;
+    document.getElementById('sponsorBgHue').value = typeof s.stageBgHue === 'number' ? s.stageBgHue : 38;
+    document.getElementById('sponsorBgSat').value = typeof s.stageBgSat === 'number' ? s.stageBgSat : 12;
     document.getElementById('sponsorFileInput').value = '';
     updateSponsorLogoPreview(s.logo || '');
     showOptBadge('sponsorOptStatus', null);
@@ -1821,6 +2071,11 @@
     const role = document.getElementById('sponsorRole').value.trim();
     const website = isPlaceholder ? '' : document.getElementById('sponsorWebsite').value.trim();
     const logo = isPlaceholder ? '' : document.getElementById('sponsorLogo').value.trim();
+    const logoScale = isPlaceholder ? 100 : (parseInt(document.getElementById('sponsorLogoScale').value, 10) || 100);
+    const stageBgLightness = isPlaceholder ? 6 : parseInt(document.getElementById('sponsorBgLightness').value, 10);
+    const stageBgHue = isPlaceholder ? 38 : parseInt(document.getElementById('sponsorBgHue').value, 10);
+    const stageBgSat = isPlaceholder ? 12 : parseInt(document.getElementById('sponsorBgSat').value, 10);
+    const stageBg = isPlaceholder ? '' : computeSponsorStageBg(stageBgHue, stageBgSat, stageBgLightness);
 
     const sponsorObj = {
       id: idVal === '' ? ('sponsor-' + Date.now()) : (siteData.sponsors[parseInt(idVal, 10)].id || ('sponsor-' + Date.now())),
@@ -1831,6 +2086,11 @@
       role,
       website,
       logo,
+      logoScale,
+      stageBg,
+      stageBgLightness,
+      stageBgHue,
+      stageBgSat,
       ctaText: isPlaceholder ? 'Partner With Us' : '',
       ctaUrl: isPlaceholder ? '#contact' : '',
       isPlaceholder
@@ -1859,23 +2119,152 @@
     closeModal('sponsorModal');
   });
 
-  // ================= 4. ARTISTS =================
+  // ================= 4. ARTISTS (WITH LIVE 4:5 ZOOM/PAN CROPPER) =================
+  let artistSourceImg = null;
+  let artistSourceOrigBytes = 0;
+  let artistCropDirty = false;
+
+  function drawArtistCropPreview() {
+    const canvas = document.getElementById('artistCropCanvas');
+    const imgEl = document.getElementById('artistPreviewImg');
+    const ph = document.getElementById('artistPreviewPlaceholder');
+    const zoom = (parseInt(document.getElementById('artistZoom').value, 10) || 100) / 100;
+    const panX = parseInt(document.getElementById('artistPanX').value, 10) || 0;
+    const panY = parseInt(document.getElementById('artistPanY').value, 10) || 0;
+
+    document.getElementById('artistZoomVal').textContent = Math.round(zoom * 100) + '%';
+    document.getElementById('artistPanXVal').textContent = (panX > 0 ? '+' : '') + panX;
+    document.getElementById('artistPanYVal').textContent = (panY > 0 ? '+' : '') + panY;
+
+    if (!artistSourceImg) return;
+
+    const dw = 480, dh = 600;
+    canvas.width = dw;
+    canvas.height = dh;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = '#0a0a0b';
+    ctx.fillRect(0, 0, dw, dh);
+
+    const sw = artistSourceImg.naturalWidth || artistSourceImg.width;
+    const sh = artistSourceImg.naturalHeight || artistSourceImg.height;
+    const baseScale = Math.max(dw / sw, dh / sh);
+    const drawW = sw * baseScale * zoom;
+    const drawH = sh * baseScale * zoom;
+
+    const extraX = Math.max(0, drawW - dw);
+    const extraY = Math.max(0, drawH - dh);
+    // panX in [-50, 50], panY in [-50, 50] (default vertical bias slightly toward top for faces)
+    const offsetX = -extraX / 2 - (panX / 50) * (extraX / 2 + dw * 0.15);
+    const offsetY = -extraY * 0.25 - (panY / 50) * (extraY / 2 + dh * 0.15);
+
+    ctx.drawImage(artistSourceImg, offsetX, offsetY, drawW, drawH);
+    canvas.style.display = 'block';
+    imgEl.style.display = 'none';
+    ph.style.display = 'none';
+  }
+
+  function exportOptimizedArtistPortrait() {
+    if (!artistSourceImg) return null;
+    drawArtistCropPreview();
+    const canvas = document.getElementById('artistCropCanvas');
+    const mime = supportsWebP ? 'image/webp' : 'image/jpeg';
+    const targetMaxBytes = 45 * 1024;
+    let q = 0.82;
+    let dataUrl = canvas.toDataURL(mime, q);
+    let optBytes = dataUrlByteSize(dataUrl);
+    while (optBytes > targetMaxBytes && q > 0.46) {
+      q = Math.max(0.46, +(q - 0.08).toFixed(2));
+      dataUrl = canvas.toDataURL(mime, q);
+      optBytes = dataUrlByteSize(dataUrl);
+    }
+    const formatLabel = mime === 'image/webp' ? 'WebP' : 'JPG';
+    const info = {
+      dataUrl,
+      width: 480,
+      height: 600,
+      originalBytes: artistSourceOrigBytes || optBytes,
+      optimizedBytes: optBytes,
+      formatLabel
+    };
+    document.getElementById('artistAvatar').value = dataUrl;
+    showOptBadge('artistOptStatus', info);
+    artistCropDirty = false;
+    return info;
+  }
+
+  function resetArtistCropSliders() {
+    document.getElementById('artistZoom').value = 100;
+    document.getElementById('artistPanX').value = 0;
+    document.getElementById('artistPanY').value = 0;
+    document.getElementById('artistZoomVal').textContent = '100%';
+    document.getElementById('artistPanXVal').textContent = '0';
+    document.getElementById('artistPanYVal').textContent = '0';
+  }
+
+  function loadArtistSourceFromUrl(url, origBytes = 0) {
+    const controls = document.getElementById('artistCropControls');
+    const canvas = document.getElementById('artistCropCanvas');
+    const isRasterDataUrl = typeof url === 'string' && url.startsWith('data:image/') && !url.startsWith('data:image/svg');
+    if (!isRasterDataUrl) {
+      artistSourceImg = null;
+      artistCropDirty = false;
+      controls.style.display = 'none';
+      canvas.style.display = 'none';
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      artistSourceImg = img;
+      artistSourceOrigBytes = origBytes || dataUrlByteSize(url);
+      artistCropDirty = false;
+      resetArtistCropSliders();
+      controls.style.display = 'flex';
+      drawArtistCropPreview();
+    };
+    img.src = url;
+  }
+
   function updateArtistAvatarPreview(url) {
     const img = document.getElementById('artistPreviewImg');
+    const canvas = document.getElementById('artistCropCanvas');
     const ph = document.getElementById('artistPreviewPlaceholder');
     const clearBtn = document.getElementById('btnClearArtistAvatar');
     if (url) {
       img.src = url;
       img.style.display = 'block';
+      canvas.style.display = 'none';
       ph.style.display = 'none';
       clearBtn.style.display = 'inline-block';
     } else {
+      artistSourceImg = null;
+      artistCropDirty = false;
       img.src = '';
       img.style.display = 'none';
+      canvas.style.display = 'none';
       ph.style.display = 'block';
       clearBtn.style.display = 'none';
+      document.getElementById('artistCropControls').style.display = 'none';
     }
   }
+
+  ['artistZoom', 'artistPanX', 'artistPanY'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      artistCropDirty = true;
+      drawArtistCropPreview();
+    });
+    el.addEventListener('change', () => {
+      if (artistSourceImg) exportOptimizedArtistPortrait();
+    });
+  });
+
+  document.getElementById('btnResetArtistCrop').addEventListener('click', () => {
+    resetArtistCropSliders();
+    if (artistSourceImg) exportOptimizedArtistPortrait();
+  });
 
   function syncArtistModalFields() {
     const isTba = document.getElementById('artistIsTba').checked;
@@ -1890,7 +2279,9 @@
 
   document.getElementById('artistIsTba').addEventListener('change', syncArtistModalFields);
   document.getElementById('artistAvatar').addEventListener('input', e => {
-    updateArtistAvatarPreview(e.target.value.trim());
+    const val = e.target.value.trim();
+    updateArtistAvatarPreview(val);
+    loadArtistSourceFromUrl(val);
     showOptBadge('artistOptStatus', null);
   });
   document.getElementById('btnClearArtistAvatar').addEventListener('click', () => {
@@ -1920,7 +2311,9 @@
     document.getElementById('artistAvatar').value = a.avatar || '';
     document.getElementById('artistFileInput').value = '';
     document.getElementById('artistIsTba').checked = !!a.isTba;
+    resetArtistCropSliders();
     updateArtistAvatarPreview(a.avatar || '');
+    loadArtistSourceFromUrl(a.avatar || '');
     showOptBadge('artistOptStatus', null);
     syncArtistModalFields();
     openModal('artistModal');
@@ -1932,19 +2325,35 @@
     const file = e.target.files[0];
     if (!file) return;
     try {
-      const info = await optimizeImageFile(file, {
-        maxWidth: 480,
-        maxHeight: 600,
-        cropAspect: 4 / 5,
-        quality: 0.80,
-        targetMaxBytes: 55 * 1024,
-        allowSvg: true,
-        preferAlpha: false
-      });
-      document.getElementById('artistAvatar').value = info.dataUrl;
-      updateArtistAvatarPreview(info.dataUrl);
-      showOptBadge('artistOptStatus', info);
-      showToast(`✓ Портрет сжат: ${formatBytes(info.originalBytes)} → ${formatBytes(info.optimizedBytes)} (${info.width}×${info.height} ${info.formatLabel})`);
+      if ((file.type === 'image/svg+xml' || /\.svg$/i.test(file.name)) && file.size <= 80 * 1024) {
+        const info = await optimizeImageFile(file, { maxWidth: 480, maxHeight: 600, allowSvg: true });
+        artistSourceImg = null;
+        document.getElementById('artistCropControls').style.display = 'none';
+        document.getElementById('artistAvatar').value = info.dataUrl;
+        updateArtistAvatarPreview(info.dataUrl);
+        showOptBadge('artistOptStatus', info);
+        return;
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        artistSourceImg = img;
+        artistSourceOrigBytes = file.size;
+        resetArtistCropSliders();
+        document.getElementById('artistCropControls').style.display = 'flex';
+        document.getElementById('btnClearArtistAvatar').style.display = 'inline-block';
+        const info = exportOptimizedArtistPortrait();
+        if (info) {
+          showToast(`✓ Портрет оптимизирован: ${formatBytes(info.originalBytes)} → ${formatBytes(info.optimizedBytes)} (480×600 ${info.formatLabel})`);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        showToast('❌ Не удалось загрузить изображение', false);
+      };
+      img.src = objectUrl;
     } catch (err) {
       showToast('❌ Не удалось оптимизировать фото: ' + err.message, false);
     } finally {
@@ -1954,6 +2363,9 @@
 
   document.getElementById('artistForm').addEventListener('submit', e => {
     e.preventDefault();
+    if (artistSourceImg && artistCropDirty) {
+      exportOptimizedArtistPortrait();
+    }
     if (!Array.isArray(siteData.artists)) siteData.artists = [];
     const idVal = document.getElementById('editArtistId').value;
     const name = document.getElementById('artistName').value.trim();
