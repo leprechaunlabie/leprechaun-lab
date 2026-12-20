@@ -711,7 +711,8 @@
     <span id="dbSizeInfo">📦 Размер базы сайта: загрузка...</span>
     <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
       <span id="draftStatusInfo" style="color:#9c978c;"></span>
-      <button type="button" class="db-status-link" id="btnReloadFromServer">Сбросить черновик и загрузить актуальные данные с сайта</button>
+      <button type="button" class="db-status-link" id="btnOptimizeAll">⚡ Сжать старые фото</button>
+      <button type="button" class="db-status-link" id="btnReloadFromServer">Сбросить черновик</button>
     </div>
   </div>
 
@@ -1448,6 +1449,150 @@
     }
   }
 
+  function compressDataUrl(dataUrl, opts = {}) {
+    const {
+      maxWidth = 480,
+      maxHeight = 600,
+      cropAspect = null,
+      quality = 0.80,
+      targetMaxBytes = 45 * 1024,
+      preferAlpha = false
+    } = opts;
+    return new Promise((resolve) => {
+      if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/') || dataUrl.startsWith('data:image/svg')) {
+        resolve(null);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        try {
+          let sx = 0, sy = 0, sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+          let dw, dh;
+          if (cropAspect) {
+            const srcAspect = sw / sh;
+            if (srcAspect > cropAspect) {
+              const newW = Math.round(sh * cropAspect);
+              sx = Math.round((sw - newW) / 2);
+              sw = newW;
+            } else {
+              const newH = Math.round(sw / cropAspect);
+              sy = Math.round((sh - newH) * 0.22);
+              sh = newH;
+            }
+            const scale = Math.min(1, maxWidth / sw, maxHeight / sh);
+            dw = Math.max(1, Math.round(sw * scale));
+            dh = Math.max(1, Math.round(sh * scale));
+          } else {
+            const ratio = Math.min(1, maxWidth / sw, maxHeight / sh);
+            dw = Math.max(1, Math.round(sw * ratio));
+            dh = Math.max(1, Math.round(sh * ratio));
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = dw;
+          canvas.height = dh;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          const mime = supportsWebP ? 'image/webp' : (preferAlpha ? 'image/png' : 'image/jpeg');
+          if (mime === 'image/jpeg') {
+            ctx.fillStyle = '#0a0a0b';
+            ctx.fillRect(0, 0, dw, dh);
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+          let q = quality;
+          let out = canvas.toDataURL(mime, q);
+          let outBytes = dataUrlByteSize(out);
+          if (mime !== 'image/png') {
+            while (outBytes > targetMaxBytes && q > 0.45) {
+              q = Math.max(0.45, +(q - 0.08).toFixed(2));
+              out = canvas.toDataURL(mime, q);
+              outBytes = dataUrlByteSize(out);
+            }
+          }
+          resolve(out);
+        } catch (e) {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = dataUrl;
+    });
+  }
+
+  let isAutoOptimizing = false;
+  async function autoOptimizeOversizedImages(showIfNothingChanged = false) {
+    if (!siteData || isAutoOptimizing) return false;
+    isAutoOptimizing = true;
+    try {
+      const beforeBytes = new TextEncoder().encode(JSON.stringify(siteData)).length;
+      let changed = 0;
+
+      // 1. Poster (> 240 KB)
+      if (siteData.announcement && typeof siteData.announcement.posterUrl === 'string' &&
+          siteData.announcement.posterUrl.startsWith('data:image/') &&
+          !siteData.announcement.posterUrl.startsWith('data:image/svg') &&
+          dataUrlByteSize(siteData.announcement.posterUrl) > 240 * 1024) {
+        const opt = await compressDataUrl(siteData.announcement.posterUrl, {
+          maxWidth: 1000, maxHeight: 1250, quality: 0.80, targetMaxBytes: 180 * 1024
+        });
+        if (opt && opt.length < siteData.announcement.posterUrl.length) {
+          siteData.announcement.posterUrl = opt;
+          changed++;
+        }
+      }
+
+      // 2. Artists (> 65 KB)
+      if (Array.isArray(siteData.artists)) {
+        for (const a of siteData.artists) {
+          if (typeof a.avatar === 'string' && a.avatar.startsWith('data:image/') &&
+              !a.avatar.startsWith('data:image/svg') && dataUrlByteSize(a.avatar) > 65 * 1024) {
+            const opt = await compressDataUrl(a.avatar, {
+              maxWidth: 480, maxHeight: 600, cropAspect: 4 / 5, quality: 0.80, targetMaxBytes: 45 * 1024
+            });
+            if (opt && opt.length < a.avatar.length) {
+              a.avatar = opt;
+              changed++;
+            }
+          }
+        }
+      }
+
+      // 3. Sponsors (> 65 KB raster)
+      if (Array.isArray(siteData.sponsors)) {
+        for (const s of siteData.sponsors) {
+          if (typeof s.logo === 'string' && s.logo.startsWith('data:image/') &&
+              !s.logo.startsWith('data:image/svg') && dataUrlByteSize(s.logo) > 65 * 1024) {
+            const opt = await compressDataUrl(s.logo, {
+              maxWidth: 320, maxHeight: 220, quality: 0.84, targetMaxBytes: 45 * 1024, preferAlpha: true
+            });
+            if (opt && opt.length < s.logo.length) {
+              s.logo = opt;
+              changed++;
+            }
+          }
+        }
+      }
+
+      if (changed > 0) {
+        const afterBytes = new TextEncoder().encode(JSON.stringify(siteData)).length;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+        } catch (e) {
+          console.warn('Still could not save localStorage after optimization:', e);
+        }
+        populateAll();
+        updateDbStatus();
+        showToast(`⚡ Автосжатие: база уменьшена с ${formatBytes(beforeBytes)} до ${formatBytes(afterBytes)} (сжато фото: ${changed}). Нажмите «Опубликовать на GitHub»!`);
+        return true;
+      } else if (showIfNothingChanged) {
+        showToast('✓ Все изображения уже оптимизированы!');
+      }
+      return false;
+    } finally {
+      isAutoOptimizing = false;
+    }
+  }
+
   // Load site data
   function loadData(forceServer = false) {
     if (!forceServer) {
@@ -1457,6 +1602,7 @@
           siteData = ensureSiteDataDefaults(JSON.parse(local));
           populateAll();
           updateDbStatus();
+          autoOptimizeOversizedImages(false);
           return;
         } catch (e) {
           console.warn('Local read error:', e);
@@ -1470,12 +1616,17 @@
         siteData = ensureSiteDataDefaults(data);
         populateAll();
         updateDbStatus();
+        autoOptimizeOversizedImages(false);
       })
       .catch(err => {
         console.error('Fetch error:', err);
         showToast('Ошибка загрузки content.json: ' + err.message, false);
       });
   }
+
+  document.getElementById('btnOptimizeAll').addEventListener('click', () => {
+    autoOptimizeOversizedImages(true);
+  });
 
   document.getElementById('btnReloadFromServer').addEventListener('click', () => {
     if (confirm('Сбросить несохранённый локальный черновик и загрузить актуальную версию с сайта?')) {
@@ -1487,10 +1638,14 @@
 
   function saveLocalData() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData, null, 2));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
     } catch (e) {
-      console.warn('localStorage quota warning:', e);
-      showToast('⚠️ Локальный кэш браузера переполнен, но вы можете сразу нажать «Опубликовать на GitHub».', false);
+      console.warn('localStorage quota warning, running auto-compression:', e);
+      autoOptimizeOversizedImages(false).then(didShrink => {
+        if (!didShrink) {
+          showToast('⚠️ Локальный кэш браузера заполнен — нажмите «Опубликовать на GitHub», чтобы сохранить и очистить кэш.', false);
+        }
+      });
     }
     updateDbStatus();
   }
@@ -2546,6 +2701,9 @@
     btn.innerHTML = 'Публикация на GitHub...';
 
     try {
+      // 0. Ensure any legacy oversized images are compressed before publishing
+      await autoOptimizeOversizedImages(false);
+
       // 1. Get current file sha
       const getUrl = `https://api.github.com/repos/${repo}/contents/${path}?ref=${branch}`;
       const getRes = await fetch(getUrl, {
@@ -2595,8 +2753,10 @@
         throw new Error(errJson.message || 'HTTP ' + putRes.status);
       }
 
-      saveLocalData();
-      showToast('🎉 Успешно опубликовано на GitHub! Через 1-2 минуты изменения появятся на сайте.');
+      // Clear local draft cache after successful GitHub publish so browser storage never overflows or goes stale
+      localStorage.removeItem(STORAGE_KEY);
+      updateDbStatus();
+      showToast('🎉 Успешно опубликовано на GitHub! Кэш браузера очищен. Через 1-2 минуты изменения появятся на сайте.');
     } catch (err) {
       console.error('Publish error:', err);
       showToast('❌ Ошибка публикации на GitHub: ' + err.message, false);
