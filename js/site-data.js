@@ -172,15 +172,16 @@
           <div class="artist-card__status">${escapeHtml(artist.status || 'Spot open')}</div>
         `;
       } else {
+        const hasInsta = artist.instagram && artist.instagram !== '#';
         article.innerHTML = `
           <div class="artist-card__avatar-wrap">
             <img class="artist-card__avatar" src="${escapeHtml(artist.avatar || 'images/artist-sandroo.svg')}" width="240" height="240" alt="${escapeHtml(artist.name)} portrait" loading="lazy">
           </div>
           <h3 class="artist-card__name">${escapeHtml(artist.name)}</h3>
           <div class="artist-card__socials">
-            <a class="social" href="${escapeHtml(artist.instagram || '#')}" target="_blank" rel="noopener" aria-label="${escapeHtml(artist.name)} on Instagram">
+            ${hasInsta ? `<a class="social" href="${escapeHtml(artist.instagram)}" target="_blank" rel="noopener" aria-label="${escapeHtml(artist.name)} on Instagram">
               <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>
-            </a>
+            </a>` : `<span class="social social--muted" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></span>`}
           </div>
         `;
       }
@@ -220,19 +221,23 @@
           </div>
         `;
       } else {
+        const logoHtml = s.logo
+          ? `<img class="sponsor-card__avatar" src="${escapeHtml(s.logo)}" width="240" height="240" alt="${escapeHtml(s.name)} Logo" loading="lazy">`
+          : `<div class="sponsor-card__avatar-placeholder" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg></div>`;
+        const hasWebsite = s.website && s.website !== '#';
         article.innerHTML = `
           <div class="sponsor-card__badge-row">
             <span class="sponsor-badge">${escapeHtml(s.badge || 'Official Partner')}</span>
             ${s.stars ? `<span class="sponsor-stars">${escapeHtml(s.stars)}</span>` : ''}
           </div>
           <div class="sponsor-card__avatar-wrap">
-            <img class="sponsor-card__avatar" src="${escapeHtml(s.logo || 'images/sponsor-longcourt.svg')}" width="240" height="240" alt="${escapeHtml(s.name)} Crown Crest Logo" loading="lazy">
+            ${logoHtml}
           </div>
           <h3 class="sponsor-card__name">${escapeHtml(s.name)}</h3>
           <p class="sponsor-card__tag">${escapeHtml(s.tag || '')}</p>
           <p class="sponsor-card__role">${escapeHtml(s.role || '')}</p>
           <div class="sponsor-card__actions">
-            <a class="btn btn-sm btn-shine" href="${escapeHtml(s.website || '#')}" target="_blank" rel="noopener">Visit Website</a>
+            ${hasWebsite ? `<a class="btn btn-sm btn-shine" href="${escapeHtml(s.website)}" target="_blank" rel="noopener">Visit Website</a>` : `<a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>`}
           </div>
         `;
       }

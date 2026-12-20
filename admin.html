@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <title>Leprechaun Lab – Панель администратора</title>
 <link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/extras.css?v=27">
+<link rel="stylesheet" href="css/extras.css?v=28">
 <style>
   /* Admin Panel Dedicated Styles */
   :root {
@@ -301,6 +301,86 @@
     background: #000;
     display: grid;
     place-items: center;
+    flex-shrink: 0;
+  }
+  .item-thumb--contain {
+    object-fit: contain;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .item-thumb--placeholder {
+    border-style: dashed;
+    border-color: rgba(243, 195, 76, 0.5);
+    background: rgba(243, 195, 76, 0.06);
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+  .upload-preview-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .avatar-preview-circle {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .avatar-preview-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .avatar-preview-circle--logo img {
+    object-fit: contain;
+    padding: 6px;
+  }
+  .opt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-top: .45rem;
+    padding: .28rem .65rem;
+    border-radius: 6px;
+    font-size: .78rem;
+    font-weight: 600;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #86efac;
+  }
+  .db-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: -1rem 0 1.5rem;
+    padding: .6rem 1rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(243, 195, 76, 0.2);
+    font-size: .82rem;
+    color: #b5b0a4;
+  }
+  .db-status-link {
+    background: none;
+    border: none;
+    color: var(--gold);
+    cursor: pointer;
+    font-size: .82rem;
+    font-weight: 600;
+    text-decoration: underline;
+    padding: 0;
+  }
+  .db-status-link:hover {
+    color: #fff;
   }
   .item-title {
     font-size: 1.05rem;
@@ -485,9 +565,18 @@
   <nav class="admin-tabs" role="tablist">
     <button type="button" class="admin-tab active" data-tab="announcements">📢 Анонсы</button>
     <button type="button" class="admin-tab" data-tab="projects">📁 Selected Projects</button>
+    <button type="button" class="admin-tab" data-tab="sponsors">🤝 Спонсоры</button>
     <button type="button" class="admin-tab" data-tab="artists">🎧 Artist Community</button>
     <button type="button" class="admin-tab" data-tab="sections">✏️ Тексты секций</button>
   </nav>
+
+  <div class="db-status-bar" id="dbStatusBar">
+    <span id="dbSizeInfo">📦 Размер базы сайта: загрузка...</span>
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <span id="draftStatusInfo" style="color:#9c978c;"></span>
+      <button type="button" class="db-status-link" id="btnReloadFromServer">Сбросить черновик и загрузить актуальные данные с сайта</button>
+    </div>
+  </div>
 
   <!-- ==================== TAB 1: ANNOUNCEMENTS ==================== -->
   <div class="tab-pane active" id="tab-announcements">
@@ -541,7 +630,8 @@
               </label>
               <button type="button" class="btn-admin btn-admin-danger" id="btnClearPoster" style="display:none;">Удалить</button>
             </div>
-            <div class="hint">Поддерживаются форматы JPG, PNG, WebP, SVG. Можно указать ссылку или загрузить файл.</div>
+            <div id="posterOptStatus" style="display:none;"></div>
+            <div class="hint">Поддерживаются форматы JPG, PNG, WebP, SVG. Загруженные афиши автоматически оптимизируются (до 1000×1250 px, WebP) для быстрой загрузки сайта.</div>
           </div>
           <div id="posterPreviewWrap" style="width:140px;height:175px;border:1px solid var(--border-gold);border-radius:10px;overflow:hidden;background:#000;display:grid;place-items:center;">
             <img id="posterPreviewImg" src="" alt="Превью" style="width:100%;height:100%;object-fit:cover;display:none;">
@@ -583,13 +673,31 @@
     </div>
   </div>
 
-  <!-- ==================== TAB 3: ARTISTS ==================== -->
+  <!-- ==================== TAB 3: SPONSORS ==================== -->
+  <div class="tab-pane" id="tab-sponsors">
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <div>
+          <h2>Карточки Partners &amp; Sponsors</h2>
+          <span class="hint">Добавляйте новых спонсоров, редактируйте карточки, меняйте порядок или управляйте свободными слотами</span>
+        </div>
+        <button type="button" class="btn-admin btn-admin-primary" id="btnOpenAddSponsorModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Добавить спонсора
+        </button>
+      </div>
+
+      <div class="item-list" id="sponsorsList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: ARTISTS ==================== -->
   <div class="tab-pane" id="tab-artists">
     <div class="admin-card">
       <div class="admin-card-header">
         <div>
           <h2>Artist Community</h2>
-          <span class="hint">Список артистов и резидентов сообщества</span>
+          <span class="hint">Добавляйте новых артистов и резидентов. Загруженные аватарки автоматически сжимаются (240×240 px, WebP)</span>
         </div>
         <button type="button" class="btn-admin btn-admin-primary" id="btnOpenAddArtistModal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -690,6 +798,74 @@
   </div>
 </div>
 
+<!-- Modal: Sponsor Editor -->
+<div class="modal-overlay" id="sponsorModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="sponsorModalTitle">Добавить спонсора</h3>
+      <button type="button" class="modal-close" onclick="closeModal('sponsorModal')">&times;</button>
+    </div>
+    <form id="sponsorForm">
+      <input type="hidden" id="editSponsorId">
+      <div class="form-group" style="display:flex;align-items:center;gap:.65rem;padding:.75rem 1rem;border-radius:10px;background:rgba(243,195,76,0.06);border:1px solid rgba(243,195,76,0.25);">
+        <input type="checkbox" id="sponsorIsPlaceholder">
+        <label for="sponsorIsPlaceholder" style="margin:0;cursor:pointer;text-transform:none;color:#fff;">Свободный слот («Become Our Sponsor» / заглушка)</label>
+      </div>
+      <div class="form-group">
+        <label for="sponsorName">Название спонсора / партнёра *</label>
+        <input type="text" id="sponsorName" class="form-control" required placeholder="Например: Longcourt House Hotel">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="form-group">
+          <label for="sponsorBadge">Бейдж</label>
+          <input type="text" id="sponsorBadge" class="form-control" placeholder="Official Partner">
+        </div>
+        <div class="form-group" id="sponsorStarsGroup">
+          <label for="sponsorStars">Доп. плашка (опционально)</label>
+          <input type="text" id="sponsorStars" class="form-control" placeholder="Например: ★★★★ Hotel">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="sponsorTag">Локация / Подзаголовок</label>
+        <input type="text" id="sponsorTag" class="form-control" placeholder="Например: Newcastle West, Co. Limerick">
+      </div>
+      <div class="form-group">
+        <label for="sponsorRole">Описание / Роль партнёра</label>
+        <input type="text" id="sponsorRole" class="form-control" placeholder="Например: 4-Star Boutique Hotel & Venue Partner">
+      </div>
+      <div class="form-group" id="sponsorWebsiteGroup">
+        <label for="sponsorWebsite">Ссылка на сайт (Visit Website)</label>
+        <input type="url" id="sponsorWebsite" class="form-control" placeholder="https://example.com/">
+      </div>
+      <div class="form-group" id="sponsorLogoGroup">
+        <label>Логотип спонсора</label>
+        <div class="upload-preview-row">
+          <div class="avatar-preview-circle avatar-preview-circle--logo" id="sponsorPreviewWrap">
+            <img id="sponsorPreviewImg" src="" alt="Превью логотипа" style="display:none;">
+            <span id="sponsorPreviewPlaceholder" style="color:var(--gold);font-size:1.3rem;">♛</span>
+          </div>
+          <div style="flex:1;min-width:210px;">
+            <input type="text" id="sponsorLogo" class="form-control" placeholder="URL логотипа (например: images/sponsor-longcourt.svg)">
+            <div style="margin-top:.65rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+              <label class="btn-admin" style="margin:0;cursor:pointer;white-space:nowrap;">
+                Загрузить логотип
+                <input type="file" id="sponsorFileInput" accept="image/*,.svg" style="display:none;">
+              </label>
+              <button type="button" class="btn-admin btn-admin-danger" id="btnClearSponsorLogo" style="display:none;">Очистить</button>
+            </div>
+            <div id="sponsorOptStatus" style="display:none;"></div>
+            <div class="hint">SVG сохраняется без потерь; PNG/JPG/WebP автоматически сжимаются до 256×256 px (сохраняя прозрачность).</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:1rem;margin-top:2rem;">
+        <button type="button" class="btn-admin" onclick="closeModal('sponsorModal')">Отмена</button>
+        <button type="submit" class="btn-admin btn-admin-primary">Сохранить спонсора</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- Modal: Artist Editor -->
 <div class="modal-overlay" id="artistModal">
   <div class="modal-box">
@@ -703,18 +879,30 @@
         <label for="artistName">DJ-никнейм / Имя артиста *</label>
         <input type="text" id="artistName" class="form-control" required placeholder="Например: DJ SANDROO">
       </div>
-      <div class="form-group">
-        <label for="artistInsta">Ссылка на Instagram *</label>
-        <input type="url" id="artistInsta" class="form-control" required placeholder="https://www.instagram.com/djname/">
+      <div class="form-group" id="artistInstaGroup">
+        <label for="artistInsta">Ссылка на Instagram <span id="artistInstaReqMark">*</span></label>
+        <input type="text" id="artistInsta" class="form-control" required placeholder="https://www.instagram.com/djname/ или @djname">
+        <div class="hint">Можно вставить полную ссылку или просто @никнейм.</div>
       </div>
-      <div class="form-group">
-        <label>Фотография / Аватар</label>
-        <div style="display:flex;gap:1rem;align-items:center;">
-          <input type="text" id="artistAvatar" class="form-control" placeholder="URL аватара (например: images/artist-sandroo.svg)">
-          <label class="btn-admin" style="margin:0;cursor:pointer;white-space:nowrap;">
-            Загрузить фото
-            <input type="file" id="artistFileInput" accept="image/*" style="display:none;">
-          </label>
+      <div class="form-group" id="artistAvatarGroup">
+        <label>Мини-аватар артиста (с авто-оптимизацией)</label>
+        <div class="upload-preview-row">
+          <div class="avatar-preview-circle" id="artistPreviewWrap">
+            <img id="artistPreviewImg" src="" alt="Превью аватара" style="display:none;">
+            <span id="artistPreviewPlaceholder" style="color:var(--gold);font-size:1.3rem;">🎧</span>
+          </div>
+          <div style="flex:1;min-width:210px;">
+            <input type="text" id="artistAvatar" class="form-control" placeholder="URL аватара (например: images/artist-sandroo.svg)">
+            <div style="margin-top:.65rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+              <label class="btn-admin" style="margin:0;cursor:pointer;white-space:nowrap;">
+                Загрузить фото
+                <input type="file" id="artistFileInput" accept="image/*" style="display:none;">
+              </label>
+              <button type="button" class="btn-admin btn-admin-danger" id="btnClearArtistAvatar" style="display:none;">Очистить</button>
+            </div>
+            <div id="artistOptStatus" style="display:none;"></div>
+            <div class="hint">Любое фото автоматически обрезается в квадрат 240×240 px и сжимается в WebP (~10–25 КБ), чтобы не раздувать сайт.</div>
+          </div>
         </div>
       </div>
       <div class="form-group" style="display:flex;align-items:center;gap:.65rem;margin-top:1rem;">
@@ -841,24 +1029,228 @@
     });
   });
 
-  // Load site data
-  function loadData() {
-    const local = localStorage.getItem(STORAGE_KEY);
-    if (local) {
-      try {
-        siteData = JSON.parse(local);
-        populateAll();
+  const DEFAULT_SPONSORS = [
+    {
+      id: 'sponsor-1',
+      name: 'Longcourt House Hotel',
+      badge: 'Official Partner',
+      stars: '★★★★ Hotel',
+      tag: 'Newcastle West, Co. Limerick',
+      role: '4-Star Boutique Hotel & Venue Partner',
+      website: 'https://www.longcourthousehotel.ie/',
+      logo: 'images/sponsor-longcourt.svg',
+      isPlaceholder: false
+    },
+    {
+      id: 'sponsor-slot-1',
+      name: 'Become Our Sponsor',
+      badge: 'Available Spot',
+      stars: '',
+      tag: 'Support a cultural project',
+      role: 'Join as an official brand or venue partner',
+      website: '',
+      logo: '',
+      ctaText: 'Partner With Us',
+      ctaUrl: '#contact',
+      isPlaceholder: true
+    },
+    {
+      id: 'sponsor-slot-2',
+      name: 'Become Our Sponsor',
+      badge: 'Available Spot',
+      stars: '',
+      tag: 'Support a cultural project',
+      role: 'Stage, sound, media and creative collaborations',
+      website: '',
+      logo: '',
+      ctaText: 'Partner With Us',
+      ctaUrl: '#contact',
+      isPlaceholder: true
+    }
+  ];
+
+  // ================= IMAGE OPTIMIZER =================
+  const supportsWebP = (() => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 2; c.height = 2;
+      return c.toDataURL('image/webp').startsWith('data:image/webp');
+    } catch (e) {
+      return false;
+    }
+  })();
+
+  function formatBytes(bytes) {
+    if (!bytes || bytes < 1024) return (bytes || 0) + ' Б';
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' КБ';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' МБ';
+  }
+
+  function dataUrlByteSize(dataUrl) {
+    if (!dataUrl) return 0;
+    const idx = dataUrl.indexOf(',');
+    const b64 = idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl;
+    return Math.round(b64.length * 0.75);
+  }
+
+  function showOptBadge(elId, info) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!info) {
+      el.style.display = 'none';
+      el.innerHTML = '';
+      return;
+    }
+    el.style.display = 'block';
+    el.innerHTML = `<span class="opt-badge">✓ Оптимизировано: ${formatBytes(info.originalBytes)} → ${formatBytes(info.optimizedBytes)} (${info.width}×${info.height} ${info.formatLabel})</span>`;
+  }
+
+  function optimizeImageFile(file, opts = {}) {
+    const {
+      maxWidth = 240,
+      maxHeight = 240,
+      squareCrop = false,
+      quality = 0.80,
+      targetMaxBytes = 40 * 1024,
+      allowSvg = false,
+      preferAlpha = false
+    } = opts;
+
+    return new Promise((resolve, reject) => {
+      if (allowSvg && (file.type === 'image/svg+xml' || /\.svg$/i.test(file.name)) && file.size <= 80 * 1024) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const dataUrl = ev.target.result;
+          resolve({
+            dataUrl,
+            width: maxWidth,
+            height: maxHeight,
+            originalBytes: file.size,
+            optimizedBytes: dataUrlByteSize(dataUrl),
+            formatLabel: 'SVG'
+          });
+        };
+        reader.onerror = () => reject(new Error('Не удалось прочитать SVG'));
+        reader.readAsDataURL(file);
         return;
-      } catch (e) {
-        console.warn('Local read error:', e);
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          URL.revokeObjectURL(objectUrl);
+          let sx = 0, sy = 0, sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+          let dw, dh;
+
+          if (squareCrop) {
+            const side = Math.min(sw, sh);
+            sx = Math.round((sw - side) / 2);
+            sy = Math.round((sh - side) / 2);
+            sw = side;
+            sh = side;
+            dw = Math.min(side, maxWidth);
+            dh = dw;
+          } else {
+            const ratio = Math.min(1, maxWidth / sw, maxHeight / sh);
+            dw = Math.max(1, Math.round(sw * ratio));
+            dh = Math.max(1, Math.round(sh * ratio));
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = dw;
+          canvas.height = dh;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+
+          const mime = supportsWebP ? 'image/webp' : (preferAlpha ? 'image/png' : 'image/jpeg');
+          if (mime === 'image/jpeg') {
+            ctx.fillStyle = '#0a0a0b';
+            ctx.fillRect(0, 0, dw, dh);
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+
+          let q = quality;
+          let dataUrl = canvas.toDataURL(mime, q);
+          let optBytes = dataUrlByteSize(dataUrl);
+
+          if (mime !== 'image/png') {
+            while (optBytes > targetMaxBytes && q > 0.45) {
+              q = Math.max(0.45, +(q - 0.1).toFixed(2));
+              dataUrl = canvas.toDataURL(mime, q);
+              optBytes = dataUrlByteSize(dataUrl);
+            }
+          }
+
+          const formatLabel = mime === 'image/webp' ? 'WebP' : (mime === 'image/png' ? 'PNG' : 'JPG');
+          resolve({
+            dataUrl,
+            width: dw,
+            height: dh,
+            originalBytes: file.size,
+            optimizedBytes: optBytes,
+            formatLabel
+          });
+        } catch (err) {
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Не удалось загрузить изображение'));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  function ensureSiteDataDefaults(data) {
+    if (!data || typeof data !== 'object') return data;
+    if (!Array.isArray(data.projects)) data.projects = [];
+    if (!Array.isArray(data.artists)) data.artists = [];
+    if (!Array.isArray(data.sponsors) || data.sponsors.length === 0) {
+      data.sponsors = JSON.parse(JSON.stringify(DEFAULT_SPONSORS));
+    }
+    return data;
+  }
+
+  function updateDbStatus() {
+    if (!siteData) return;
+    const jsonBytes = new TextEncoder().encode(JSON.stringify(siteData)).length;
+    const sizeEl = document.getElementById('dbSizeInfo');
+    const draftEl = document.getElementById('draftStatusInfo');
+    if (sizeEl) {
+      const color = jsonBytes > 1500 * 1024 ? '#fca5a5' : (jsonBytes > 500 * 1024 ? '#fcd34d' : '#86efac');
+      sizeEl.innerHTML = `📦 Размер базы сайта: <strong style="color:${color}">${formatBytes(jsonBytes)}</strong>`;
+    }
+    if (draftEl) {
+      const hasDraft = !!localStorage.getItem(STORAGE_KEY);
+      draftEl.textContent = hasDraft ? '● Есть локальный черновик (не забудьте нажать «Опубликовать на GitHub»)' : '✓ Загружено с сервера';
+    }
+  }
+
+  // Load site data
+  function loadData(forceServer = false) {
+    if (!forceServer) {
+      const local = localStorage.getItem(STORAGE_KEY);
+      if (local) {
+        try {
+          siteData = ensureSiteDataDefaults(JSON.parse(local));
+          populateAll();
+          updateDbStatus();
+          return;
+        } catch (e) {
+          console.warn('Local read error:', e);
+        }
       }
     }
 
     fetch('data/content.json?v=' + Date.now())
       .then(res => res.json())
       .then(data => {
-        siteData = data;
+        siteData = ensureSiteDataDefaults(data);
         populateAll();
+        updateDbStatus();
       })
       .catch(err => {
         console.error('Fetch error:', err);
@@ -866,14 +1258,29 @@
       });
   }
 
+  document.getElementById('btnReloadFromServer').addEventListener('click', () => {
+    if (confirm('Сбросить несохранённый локальный черновик и загрузить актуальную версию с сайта?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      loadData(true);
+      showToast('✓ Загружены актуальные данные с сервера.');
+    }
+  });
+
   function saveLocalData() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData, null, 2));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData, null, 2));
+    } catch (e) {
+      console.warn('localStorage quota warning:', e);
+      showToast('⚠️ Локальный кэш браузера переполнен, но вы можете сразу нажать «Опубликовать на GitHub».', false);
+    }
+    updateDbStatus();
   }
 
   function populateAll() {
     if (!siteData) return;
     populateAnnouncements();
     populateProjects();
+    populateSponsors();
     populateArtists();
     populateSections();
   }
@@ -930,18 +1337,31 @@
     document.getElementById('announcementPosterUrl').value = '';
     document.getElementById('posterFileInput').value = '';
     updatePosterPreview('');
+    showOptBadge('posterOptStatus', null);
   });
 
-  document.getElementById('posterFileInput').addEventListener('change', e => {
+  document.getElementById('posterFileInput').addEventListener('change', async e => {
     const file = e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const dataUrl = ev.target.result;
-      document.getElementById('announcementPosterUrl').value = dataUrl;
-      updatePosterPreview(dataUrl);
-    };
-    reader.readAsDataURL(file);
+    try {
+      const info = await optimizeImageFile(file, {
+        maxWidth: 1000,
+        maxHeight: 1250,
+        squareCrop: false,
+        quality: 0.82,
+        targetMaxBytes: 220 * 1024,
+        allowSvg: true,
+        preferAlpha: false
+      });
+      document.getElementById('announcementPosterUrl').value = info.dataUrl;
+      updatePosterPreview(info.dataUrl);
+      showOptBadge('posterOptStatus', info);
+      showToast(`✓ Афиша оптимизирована (${formatBytes(info.originalBytes)} → ${formatBytes(info.optimizedBytes)})`);
+    } catch (err) {
+      showToast('❌ Не удалось обработать изображение: ' + err.message, false);
+    } finally {
+      e.target.value = '';
+    }
   });
 
   function renderAnnouncementLinks(links) {
@@ -1110,22 +1530,32 @@
     closeModal('projectModal');
   });
 
-  // ================= 3. ARTISTS =================
+  // ================= 4. ARTISTS LIST =================
   function populateArtists() {
     const list = document.getElementById('artistsList');
     list.innerHTML = '';
     const arts = siteData.artists || [];
+    if (arts.length === 0) {
+      list.innerHTML = '<p style="color:#9c978c;text-align:center;padding:1.5rem 0;">Список артистов пуст. Нажмите «Добавить артиста».</p>';
+      return;
+    }
     arts.forEach((a, idx) => {
       const row = document.createElement('div');
       row.className = 'item-row';
       const avatarSrc = a.avatar || 'images/artist-sandroo.svg';
+      const thumbHtml = a.isTba
+        ? `<div class="item-thumb item-thumb--placeholder" aria-hidden="true">♪</div>`
+        : `<img src="${escapeHtml(avatarSrc)}" class="item-thumb" alt="${escapeHtml(a.name)}" onerror="this.src='images/artist-sandroo.svg'">`;
+      const sizeTag = (!a.isTba && typeof a.avatar === 'string' && a.avatar.startsWith('data:'))
+        ? `<span style="color:#86efac;font-size:.75rem;font-weight:500;">· фото ${formatBytes(dataUrlByteSize(a.avatar))}</span>`
+        : '';
       row.innerHTML = `
         <div style="font-weight:800;color:var(--gold);font-size:1.1rem;min-width:1.8rem;">#${idx + 1}</div>
-        <div style="display:flex;align-items:center;gap:1rem;">
-          <img src="${escapeHtml(avatarSrc)}" class="item-thumb" alt="${escapeHtml(a.name)}" onerror="this.src='images/artist-sandroo.svg'">
-          <div>
-            <h4 class="item-title">${escapeHtml(a.name)} ${a.isTba ? '<span style="color:#aaa;font-size:.8rem;font-weight:400;">(TBA)</span>' : ''}</h4>
-            <p class="item-desc">${escapeHtml(a.instagram || a.status || 'Нет ссылки')}</p>
+        <div style="display:flex;align-items:center;gap:1rem;min-width:0;">
+          ${thumbHtml}
+          <div style="min-width:0;">
+            <h4 class="item-title">${escapeHtml(a.name)} ${a.isTba ? '<span style="color:#aaa;font-size:.8rem;font-weight:400;">(TBA)</span>' : ''} ${sizeTag}</h4>
+            <p class="item-desc" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(a.instagram || a.status || 'Нет ссылки')}</p>
           </div>
         </div>
         <div class="item-actions">
@@ -1184,6 +1614,281 @@
     });
   }
 
+  // ================= 3. SPONSORS =================
+  function populateSponsors() {
+    const list = document.getElementById('sponsorsList');
+    if (!list) return;
+    list.innerHTML = '';
+    const sponsors = siteData.sponsors || [];
+
+    if (sponsors.length === 0) {
+      list.innerHTML = '<p style="color:#9c978c;text-align:center;padding:1.5rem 0;">Список спонсоров пуст. Нажмите «Добавить спонсора».</p>';
+      return;
+    }
+
+    sponsors.forEach((s, idx) => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      const thumbHtml = (!s.isPlaceholder && s.logo)
+        ? `<img src="${escapeHtml(s.logo)}" class="item-thumb item-thumb--contain" alt="${escapeHtml(s.name)}" onerror="this.style.display='none'">`
+        : `<div class="item-thumb item-thumb--placeholder" aria-hidden="true">♛</div>`;
+      const metaParts = [s.tag, s.website].filter(Boolean);
+      row.innerHTML = `
+        <div style="font-weight:800;color:var(--gold);font-size:1.1rem;min-width:1.8rem;">#${idx + 1}</div>
+        <div style="display:flex;align-items:center;gap:1rem;min-width:0;">
+          ${thumbHtml}
+          <div style="min-width:0;">
+            <h4 class="item-title">${escapeHtml(s.name || 'Без названия')} ${s.isPlaceholder ? '<span style="color:#c7b272;font-size:.78rem;font-weight:500;">(Свободный слот)</span>' : (s.badge ? `<span style="color:var(--gold);font-size:.76rem;font-weight:600;">· ${escapeHtml(s.badge)}</span>` : '')}</h4>
+            <p class="item-desc" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(metaParts.join(' · ') || s.role || 'Нет описания')}</p>
+          </div>
+        </div>
+        <div class="item-actions">
+          <button type="button" class="btn-admin" data-move-spon-up="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="btn-admin" data-move-spon-down="${idx}" ${idx === sponsors.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="btn-admin" data-edit-spon="${idx}">Редактировать</button>
+          <button type="button" class="btn-admin btn-admin-danger" data-del-spon="${idx}">Удалить</button>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll('[data-edit-spon]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openEditSponsor(parseInt(btn.getAttribute('data-edit-spon'), 10));
+      });
+    });
+
+    list.querySelectorAll('[data-del-spon]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-del-spon'), 10);
+        if (confirm(`Удалить карточку спонсора "${siteData.sponsors[idx].name}"?`)) {
+          siteData.sponsors.splice(idx, 1);
+          saveLocalData();
+          populateSponsors();
+          showToast('Карточка спонсора удалена.');
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-move-spon-up]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-move-spon-up'), 10);
+        if (idx > 0) {
+          const temp = siteData.sponsors[idx];
+          siteData.sponsors[idx] = siteData.sponsors[idx - 1];
+          siteData.sponsors[idx - 1] = temp;
+          saveLocalData();
+          populateSponsors();
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-move-spon-down]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-move-spon-down'), 10);
+        if (idx < siteData.sponsors.length - 1) {
+          const temp = siteData.sponsors[idx];
+          siteData.sponsors[idx] = siteData.sponsors[idx + 1];
+          siteData.sponsors[idx + 1] = temp;
+          saveLocalData();
+          populateSponsors();
+        }
+      });
+    });
+  }
+
+  function updateSponsorLogoPreview(url) {
+    const img = document.getElementById('sponsorPreviewImg');
+    const ph = document.getElementById('sponsorPreviewPlaceholder');
+    const clearBtn = document.getElementById('btnClearSponsorLogo');
+    if (url) {
+      img.src = url;
+      img.style.display = 'block';
+      ph.style.display = 'none';
+      clearBtn.style.display = 'inline-block';
+    } else {
+      img.src = '';
+      img.style.display = 'none';
+      ph.style.display = 'block';
+      clearBtn.style.display = 'none';
+    }
+  }
+
+  function syncSponsorModalFields() {
+    const isPh = document.getElementById('sponsorIsPlaceholder').checked;
+    document.getElementById('sponsorStarsGroup').style.display = isPh ? 'none' : 'block';
+    document.getElementById('sponsorWebsiteGroup').style.display = isPh ? 'none' : 'block';
+    document.getElementById('sponsorLogoGroup').style.display = isPh ? 'none' : 'block';
+    if (isPh) {
+      if (!document.getElementById('sponsorName').value.trim()) {
+        document.getElementById('sponsorName').value = 'Become Our Sponsor';
+      }
+      if (!document.getElementById('sponsorBadge').value.trim()) {
+        document.getElementById('sponsorBadge').value = 'Available Spot';
+      }
+      if (!document.getElementById('sponsorTag').value.trim()) {
+        document.getElementById('sponsorTag').value = 'Support a cultural project';
+      }
+    }
+  }
+
+  document.getElementById('sponsorIsPlaceholder').addEventListener('change', syncSponsorModalFields);
+  document.getElementById('sponsorLogo').addEventListener('input', e => {
+    updateSponsorLogoPreview(e.target.value.trim());
+    showOptBadge('sponsorOptStatus', null);
+  });
+  document.getElementById('btnClearSponsorLogo').addEventListener('click', () => {
+    document.getElementById('sponsorLogo').value = '';
+    document.getElementById('sponsorFileInput').value = '';
+    updateSponsorLogoPreview('');
+    showOptBadge('sponsorOptStatus', null);
+  });
+
+  document.getElementById('sponsorFileInput').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const info = await optimizeImageFile(file, {
+        maxWidth: 256,
+        maxHeight: 256,
+        squareCrop: false,
+        quality: 0.85,
+        targetMaxBytes: 60 * 1024,
+        allowSvg: true,
+        preferAlpha: true
+      });
+      document.getElementById('sponsorLogo').value = info.dataUrl;
+      updateSponsorLogoPreview(info.dataUrl);
+      showOptBadge('sponsorOptStatus', info);
+      showToast(`✓ Логотип оптимизирован (${formatBytes(info.originalBytes)} → ${formatBytes(info.optimizedBytes)})`);
+    } catch (err) {
+      showToast('❌ Не удалось обработать логотип: ' + err.message, false);
+    } finally {
+      e.target.value = '';
+    }
+  });
+
+  function openEditSponsor(idx = null) {
+    const isNew = idx === null;
+    document.getElementById('sponsorModalTitle').textContent = isNew ? 'Добавить нового спонсора' : 'Редактировать спонсора';
+    document.getElementById('editSponsorId').value = isNew ? '' : idx;
+
+    const s = isNew ? { badge: 'Official Partner', isPlaceholder: false } : siteData.sponsors[idx];
+    document.getElementById('sponsorIsPlaceholder').checked = !!s.isPlaceholder;
+    document.getElementById('sponsorName').value = s.name || '';
+    document.getElementById('sponsorBadge').value = s.badge || (s.isPlaceholder ? 'Available Spot' : 'Official Partner');
+    document.getElementById('sponsorStars').value = s.stars || '';
+    document.getElementById('sponsorTag').value = s.tag || '';
+    document.getElementById('sponsorRole').value = s.role || '';
+    document.getElementById('sponsorWebsite').value = s.website || '';
+    document.getElementById('sponsorLogo').value = s.logo || '';
+    document.getElementById('sponsorFileInput').value = '';
+    updateSponsorLogoPreview(s.logo || '');
+    showOptBadge('sponsorOptStatus', null);
+    syncSponsorModalFields();
+    openModal('sponsorModal');
+  }
+
+  document.getElementById('btnOpenAddSponsorModal').addEventListener('click', () => openEditSponsor(null));
+
+  document.getElementById('sponsorForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!Array.isArray(siteData.sponsors)) siteData.sponsors = [];
+    const idVal = document.getElementById('editSponsorId').value;
+    const isPlaceholder = document.getElementById('sponsorIsPlaceholder').checked;
+    const name = document.getElementById('sponsorName').value.trim();
+    const badge = document.getElementById('sponsorBadge').value.trim() || (isPlaceholder ? 'Available Spot' : 'Official Partner');
+    const stars = isPlaceholder ? '' : document.getElementById('sponsorStars').value.trim();
+    const tag = document.getElementById('sponsorTag').value.trim();
+    const role = document.getElementById('sponsorRole').value.trim();
+    const website = isPlaceholder ? '' : document.getElementById('sponsorWebsite').value.trim();
+    const logo = isPlaceholder ? '' : document.getElementById('sponsorLogo').value.trim();
+
+    const sponsorObj = {
+      id: idVal === '' ? ('sponsor-' + Date.now()) : (siteData.sponsors[parseInt(idVal, 10)].id || ('sponsor-' + Date.now())),
+      name,
+      badge,
+      stars,
+      tag,
+      role,
+      website,
+      logo,
+      ctaText: isPlaceholder ? 'Partner With Us' : '',
+      ctaUrl: isPlaceholder ? '#contact' : '',
+      isPlaceholder
+    };
+
+    if (idVal === '') {
+      // Insert new real sponsors BEFORE trailing placeholder slots so they appear immediately!
+      if (!isPlaceholder) {
+        const firstPlaceholderIdx = siteData.sponsors.findIndex(item => item.isPlaceholder);
+        if (firstPlaceholderIdx !== -1) {
+          siteData.sponsors.splice(firstPlaceholderIdx, 0, sponsorObj);
+        } else {
+          siteData.sponsors.push(sponsorObj);
+        }
+      } else {
+        siteData.sponsors.push(sponsorObj);
+      }
+      showToast('✓ Новый спонсор добавлен!');
+    } else {
+      const idx = parseInt(idVal, 10);
+      siteData.sponsors[idx] = sponsorObj;
+      showToast('✓ Спонсор обновлён!');
+    }
+    saveLocalData();
+    populateSponsors();
+    closeModal('sponsorModal');
+  });
+
+  // ================= 4. ARTISTS =================
+  function updateArtistAvatarPreview(url) {
+    const img = document.getElementById('artistPreviewImg');
+    const ph = document.getElementById('artistPreviewPlaceholder');
+    const clearBtn = document.getElementById('btnClearArtistAvatar');
+    if (url) {
+      img.src = url;
+      img.style.display = 'block';
+      ph.style.display = 'none';
+      clearBtn.style.display = 'inline-block';
+    } else {
+      img.src = '';
+      img.style.display = 'none';
+      ph.style.display = 'block';
+      clearBtn.style.display = 'none';
+    }
+  }
+
+  function syncArtistModalFields() {
+    const isTba = document.getElementById('artistIsTba').checked;
+    const instaInput = document.getElementById('artistInsta');
+    const reqMark = document.getElementById('artistInstaReqMark');
+    instaInput.required = !isTba;
+    if (reqMark) reqMark.style.display = isTba ? 'none' : 'inline';
+    document.getElementById('artistInstaGroup').style.display = isTba ? 'none' : 'block';
+    document.getElementById('artistAvatarGroup').style.display = isTba ? 'none' : 'block';
+  }
+
+  document.getElementById('artistIsTba').addEventListener('change', syncArtistModalFields);
+  document.getElementById('artistAvatar').addEventListener('input', e => {
+    updateArtistAvatarPreview(e.target.value.trim());
+    showOptBadge('artistOptStatus', null);
+  });
+  document.getElementById('btnClearArtistAvatar').addEventListener('click', () => {
+    document.getElementById('artistAvatar').value = '';
+    document.getElementById('artistFileInput').value = '';
+    updateArtistAvatarPreview('');
+    showOptBadge('artistOptStatus', null);
+  });
+
+  function normalizeInstagramUrl(val) {
+    const v = (val || '').trim();
+    if (!v) return '';
+    if (/^https?:\/\//i.test(v)) return v;
+    const handle = v.replace(/^@/, '').replace(/^instagram\.com\//i, '').replace(/^www\.instagram\.com\//i, '').replace(/\/+$/, '');
+    return handle ? `https://www.instagram.com/${handle}/` : '';
+  }
+
   function openEditArtist(idx = null) {
     const isNew = idx === null;
     document.getElementById('artistModalTitle').textContent = isNew ? 'Добавить нового артиста' : 'Редактировать артиста';
@@ -1193,36 +1898,65 @@
     document.getElementById('artistName').value = a.name || '';
     document.getElementById('artistInsta').value = a.instagram || '';
     document.getElementById('artistAvatar').value = a.avatar || '';
+    document.getElementById('artistFileInput').value = '';
     document.getElementById('artistIsTba').checked = !!a.isTba;
+    updateArtistAvatarPreview(a.avatar || '');
+    showOptBadge('artistOptStatus', null);
+    syncArtistModalFields();
     openModal('artistModal');
   }
 
   document.getElementById('btnOpenAddArtistModal').addEventListener('click', () => openEditArtist(null));
 
-  document.getElementById('artistFileInput').addEventListener('change', e => {
+  document.getElementById('artistFileInput').addEventListener('change', async e => {
     const file = e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      document.getElementById('artistAvatar').value = ev.target.result;
-    };
-    reader.readAsDataURL(file);
+    try {
+      const info = await optimizeImageFile(file, {
+        maxWidth: 240,
+        maxHeight: 240,
+        squareCrop: true,
+        quality: 0.80,
+        targetMaxBytes: 35 * 1024,
+        allowSvg: true,
+        preferAlpha: false
+      });
+      document.getElementById('artistAvatar').value = info.dataUrl;
+      updateArtistAvatarPreview(info.dataUrl);
+      showOptBadge('artistOptStatus', info);
+      showToast(`✓ Аватар сжат: ${formatBytes(info.originalBytes)} → ${formatBytes(info.optimizedBytes)} (240×240 ${info.formatLabel})`);
+    } catch (err) {
+      showToast('❌ Не удалось оптимизировать фото: ' + err.message, false);
+    } finally {
+      e.target.value = '';
+    }
   });
 
   document.getElementById('artistForm').addEventListener('submit', e => {
     e.preventDefault();
+    if (!Array.isArray(siteData.artists)) siteData.artists = [];
     const idVal = document.getElementById('editArtistId').value;
     const name = document.getElementById('artistName').value.trim();
-    const instagram = document.getElementById('artistInsta').value.trim();
-    const avatar = document.getElementById('artistAvatar').value.trim() || 'images/artist-sandroo.svg';
     const isTba = document.getElementById('artistIsTba').checked;
+    const instagram = isTba ? '' : normalizeInstagramUrl(document.getElementById('artistInsta').value);
+    const avatar = isTba ? '' : (document.getElementById('artistAvatar').value.trim() || 'images/artist-sandroo.svg');
 
     if (idVal === '') {
-      siteData.artists.push({
+      const newArtist = {
         id: 'artist-' + Date.now(),
         name, instagram, avatar, isTba,
         status: isTba ? 'Spot open' : ''
-      });
+      };
+      if (!isTba) {
+        const firstTbaIdx = siteData.artists.findIndex(item => item.isTba);
+        if (firstTbaIdx !== -1) {
+          siteData.artists.splice(firstTbaIdx, 0, newArtist);
+        } else {
+          siteData.artists.push(newArtist);
+        }
+      } else {
+        siteData.artists.push(newArtist);
+      }
       showToast('✓ Новый артист добавлен!');
     } else {
       const idx = parseInt(idVal, 10);
@@ -1230,8 +1964,8 @@
       siteData.artists[idx].instagram = instagram;
       siteData.artists[idx].avatar = avatar;
       siteData.artists[idx].isTba = isTba;
-      if (isTba) siteData.artists[idx].status = 'Spot open';
-      showToast('✓ Артист обновлен!');
+      siteData.artists[idx].status = isTba ? 'Spot open' : '';
+      showToast('✓ Артист обновлён!');
     }
     saveLocalData();
     populateArtists();
@@ -1363,12 +2097,15 @@
         sha = fileData.sha;
       }
 
-      // 2. Encode UTF-8 content to base64
+      // 2. Encode UTF-8 content to base64 (chunked for speed & large payloads)
       const jsonContent = JSON.stringify(siteData, null, 2);
       const utf8Bytes = new TextEncoder().encode(jsonContent);
-      let binaryStr = '';
-      utf8Bytes.forEach(b => { binaryStr += String.fromCharCode(b); });
-      const base64Content = btoa(binaryStr);
+      const CHUNK = 0x8000;
+      const parts = [];
+      for (let i = 0; i < utf8Bytes.length; i += CHUNK) {
+        parts.push(String.fromCharCode.apply(null, utf8Bytes.subarray(i, i + CHUNK)));
+      }
+      const base64Content = btoa(parts.join(''));
 
       // 3. Put updated file
       const putUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
