@@ -711,13 +711,9 @@ main h2:not(.sr-only) {
   display: block;
   transform: scale(var(--logo-scale, 1));
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35));
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
 }
 .sponsor-card__stage--light .sponsor-card__logo {
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .1));
-}
-.sponsor-card:hover .sponsor-card__logo {
-  transform: scale(calc(var(--logo-scale, 1) * 1.04));
 }
 .sponsor-card__placeholder-icon {
   display: flex;
@@ -790,7 +786,7 @@ main h2:not(.sr-only) {
   font-weight: 700;
   line-height: 1;
   flex-shrink: 0;
-  transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
 }
 .sponsor-card__action::after {
   content: "";
@@ -801,7 +797,6 @@ main h2:not(.sr-only) {
   background: #f3c34c;
   border-color: #f3c34c;
   color: #120f07;
-  transform: scale(1.06);
 }
 
 /* Mobile fine-tuning for sponsors (Monolith Showcase) */
@@ -1623,9 +1618,14 @@ details[open] > summary.btn-more::after {
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: 100%;
+  max-width: 40rem;
   margin: 0 auto;
   border-radius: 14px;
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .community-carousel {
+    max-width: 34rem;
+  }
 }
 .community-slider {
   display: flex !important;
@@ -1643,7 +1643,7 @@ details[open] > summary.btn-more::after {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1rem;
   padding: .65rem .25rem 1rem;
   align-items: stretch;
 }
@@ -1652,8 +1652,8 @@ details[open] > summary.btn-more::after {
   justify-content: center !important;
 }
 .community-slide--single .artist-card {
-  width: calc(33.333% - 0.85rem);
-  max-width: 18rem;
+  width: calc(33.333% - 0.7rem);
+  max-width: 13rem;
 }
 .community-dots {
   display: flex;
@@ -1664,23 +1664,23 @@ details[open] > summary.btn-more::after {
   flex-wrap: wrap;
 }
 
-/* Artist Community Cards — "Vinyl & Backstage Portrait" */
+/* Artist Community Cards — Compact "Vinyl & Backstage Portrait" (50% size, no hover zoom) */
 .artist-card {
   position: relative;
   aspect-ratio: 4 / 5;
   border: 1px solid rgba(243, 195, 76, .32);
-  border-radius: 18px;
+  border-radius: 14px;
   background: radial-gradient(circle at 50% 34%, rgba(243, 195, 76, .16), #12100d 55%, #09090b 100%);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .58);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .55);
   overflow: hidden;
-  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+  transition: border-color .25s ease, box-shadow .25s ease;
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
 }
 .artist-card:hover {
-  border-color: rgba(243, 195, 76, .92);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .78), 0 0 24px rgba(243, 195, 76, .24);
+  border-color: rgba(243, 195, 76, .95);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .75), 0 0 18px rgba(243, 195, 76, .24);
 }
 .artist-card__media {
   position: absolute;
@@ -1696,29 +1696,25 @@ details[open] > summary.btn-more::after {
   object-fit: cover;
   object-position: center 22%;
   display: block;
-  transition: transform .48s cubic-bezier(.22, 1, .36, 1);
 }
 .artist-card__portrait--svg {
-  width: 64%;
-  max-width: 172px;
+  width: 62%;
+  max-width: 108px;
   height: auto;
   aspect-ratio: 1;
   margin-top: 14%;
   object-fit: contain;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .75));
-}
-.artist-card:hover .artist-card__portrait {
-  transform: scale(1.06);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .72));
 }
 .artist-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 10, 11, .02) 32%, rgba(10, 10, 11, .74) 72%, rgba(10, 10, 11, .97) 100%);
+  background: linear-gradient(180deg, rgba(10, 10, 11, .02) 32%, rgba(10, 10, 11, .76) 72%, rgba(10, 10, 11, .97) 100%);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: .75rem;
-  padding: 1.15rem 1.2rem;
+  gap: .5rem;
+  padding: .75rem .8rem;
   box-sizing: border-box;
 }
 .artist-card__info {
@@ -1728,21 +1724,21 @@ details[open] > summary.btn-more::after {
 }
 .artist-card__label {
   display: block;
-  font-size: .68rem;
+  font-size: .58rem;
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: .11em;
   text-transform: uppercase;
   color: #f3c34c;
-  margin-bottom: .2rem;
+  margin-bottom: .12rem;
 }
 .artist-card__name {
   margin: 0;
   color: #ffffff;
-  font-size: 1.08rem;
-  letter-spacing: .04em;
+  font-size: .86rem;
+  letter-spacing: .03em;
   font-weight: 800;
   text-transform: uppercase;
-  line-height: 1.2;
+  line-height: 1.18;
   word-break: break-word;
 }
 .artist-card__socials {
@@ -1756,15 +1752,15 @@ details[open] > summary.btn-more::after {
   background: radial-gradient(circle at 50% 38%, rgba(243, 195, 76, .08), #0d0c0a 65%);
 }
 .artist-card--tba:hover {
-  border-color: rgba(243, 195, 76, .65);
+  border-color: rgba(243, 195, 76, .75);
 }
 .artist-card--tba .artist-card__media {
   align-items: center;
-  padding-bottom: 2.5rem;
+  padding-bottom: 1.8rem;
 }
 .artist-card--tba .artist-card__avatar-placeholder {
-  width: 5.2rem;
-  height: 5.2rem;
+  width: 3.5rem;
+  height: 3.5rem;
   border-radius: 50%;
   border: 1.5px dashed rgba(243, 195, 76, .45);
   display: grid;
@@ -1772,8 +1768,8 @@ details[open] > summary.btn-more::after {
   background: rgba(243, 195, 76, .04);
 }
 .artist-card--tba .artist-card__avatar-placeholder .ico {
-  width: 2rem;
-  height: 2rem;
+  width: 1.45rem;
+  height: 1.45rem;
   margin: 0;
   stroke: rgba(243, 195, 76, .55);
   fill: none;
@@ -1788,14 +1784,14 @@ details[open] > summary.btn-more::after {
 .social {
   display: grid;
   place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 1.9rem;
+  height: 1.9rem;
   border-radius: 50%;
   border: 1px solid rgba(243, 195, 76, .6);
   background: rgba(10, 10, 11, .65);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  transition: border-color .22s ease, box-shadow .22s ease, background .22s ease, transform .22s ease;
+  transition: border-color .22s ease, box-shadow .22s ease, background .22s ease;
   text-decoration: none;
 }
 .social::after {
@@ -1807,12 +1803,11 @@ details[open] > summary.btn-more::after {
 .social:not(.social--muted):hover {
   border-color: #f3c34c;
   background: #f3c34c;
-  box-shadow: 0 0 14px rgba(243, 195, 76, .5);
-  transform: scale(1.06);
+  box-shadow: 0 0 12px rgba(243, 195, 76, .45);
 }
 .social .ico {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: .88rem;
+  height: .88rem;
   margin: 0 !important;
   fill: #f3c34c;
   stroke: none;
@@ -1835,35 +1830,38 @@ details[open] > summary.btn-more::after {
 }
 
 @media (max-width: 47.99rem) {
+  .community-carousel {
+    max-width: 19rem;
+  }
   .community-slide {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .7rem;
+    gap: .65rem;
   }
   .community-slide--single .artist-card {
-    width: calc(50% - 0.35rem);
-    max-width: 14rem;
+    width: calc(50% - 0.325rem);
+    max-width: 9.5rem;
   }
   .artist-card {
-    border-radius: 14px;
+    border-radius: 12px;
   }
   .artist-card__overlay {
-    padding: .75rem .75rem;
-    gap: .45rem;
+    padding: .6rem .6rem;
+    gap: .35rem;
   }
   .artist-card__label {
-    font-size: .58rem;
+    font-size: .52rem;
   }
   .artist-card__name {
-    font-size: .84rem;
+    font-size: .74rem;
     letter-spacing: .02em;
   }
   .social {
-    width: 1.95rem;
-    height: 1.95rem;
+    width: 1.65rem;
+    height: 1.65rem;
   }
   .social .ico {
-    width: .92rem;
-    height: .92rem;
+    width: .78rem;
+    height: .78rem;
   }
 }
 
