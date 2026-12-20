@@ -7,7 +7,7 @@
 <title>Leprechaun Lab – Events &amp; Production in Ireland</title>
 <meta name="description" content="Leprechaun Lab organises music events and provides DJ sets, sound, lighting and technical production in Ireland. Partner with us as a sponsor, artist or venue.">
 <link rel="stylesheet" href="css/style.css?v=22">
-<link rel="stylesheet" href="css/extras.css?v=41">
+<link rel="stylesheet" href="css/extras.css?v=43">
 </head>
 <body>
 
@@ -62,59 +62,51 @@
     </div>
   </section>
 
-  <!-- Upcoming Events: up to 4 poster-first event cards (configurable via Admin Portal) -->
+  <!-- Upcoming Events: Cinema Curtain cards (80% poster / 20% info, fixed identical size, max 4) -->
   <section id="upcoming-events" class="panel panel--wide events-section" aria-labelledby="upcoming-events-heading">
     <h2 id="upcoming-events-heading">Upcoming Events</h2>
     <div class="events-grid" id="eventsGrid">
       <!-- Event 1: DJ CAMP -->
       <article id="dj-camp" class="announcement-card" aria-labelledby="dj-camp-title">
         <div class="announcement-poster-wrap">
-          <a href="images/Final.png" target="_blank" rel="noopener" class="announcement-poster-link" aria-label="View the full DJ CAMP poster">
-            <img class="announcement-poster" src="images/Final.png" width="1080" height="1350" alt="DJ CAMP, 3–4 January 2027, Moig Lodge, Shanagolden, Co. Limerick. €100 all-inclusive. Limited to 20 participants." loading="lazy">
-          </a>
+          <img class="announcement-poster" src="images/Final.png" width="1080" height="1350" alt="DJ CAMP, 3–4 January 2027, Moig Lodge, Shanagolden, Co. Limerick. €100 all-inclusive. Limited to 20 participants." loading="lazy">
+          <span class="announcement-date-pill">3–4 Jan 2027 · Limerick</span>
         </div>
         <div class="announcement-info">
-          <div class="announcement-badge-row">
-            <span class="announcement-badge">Upcoming Event</span>
-            <span class="announcement-date">3–4 January 2027 · Moig Lodge, Shanagolden, Co. Limerick</span>
+          <div class="announcement-foot-head">
+            <h3 class="announcement-title" id="dj-camp-title">DJ CAMP — Countryside Retreat</h3>
+            <button type="button" class="announcement-curtain-btn" data-curtain-open aria-expanded="false">Details ▲</button>
           </div>
-          <h3 class="announcement-title" id="dj-camp-title">DJ CAMP — Private Countryside Retreat for DJs &amp; Music Producers</h3>
-          <div class="announcement-body">
-            <details class="announcement-details">
-              <summary class="announcement-more">
-                <span class="announcement-more__text">Learn more</span>
-                <svg class="announcement-more__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </summary>
-              <div class="announcement-text">
-                <p><strong>Dates:</strong> January 3–4, 2027<br>
-                <strong>Location:</strong> Moig Lodge, Shanagolden, Co. Limerick, Ireland</p>
-                <p><strong>The Format</strong></p>
-                <p>48 hours of total immersion in music, networking and knowledge sharing within a private community of DJs and music producers. Strictly limited to 20 participants.</p>
-                <p><strong>Location &amp; Sound</strong></p>
-                <p>Set in the scenic countryside of West Limerick, Moig Lodge is a spacious renovated estate featuring seven bedrooms, comfortable accommodation for 20 guests, a private on-site bar and a dedicated dance hall.</p>
-                <p>A professional Electro-Voice ETX PA system and club-standard DJ equipment provide an immersive listening and performance experience.</p>
-                <p><strong>Program &amp; Goals</strong></p>
-                <ul style="padding-inline-start:1.25em;margin:0 0 1em">
-                  <li><strong>Demo Listening Sessions:</strong> Present your works-in-progress, unreleased tracks and fresh mixes, and receive constructive feedback from fellow artists.</li>
-                  <li><strong>Networking &amp; Experience:</strong> Exchange ideas, discuss projects, bookings and production techniques, and explore future collaborations.</li>
-                  <li><strong>Open B2B Sets:</strong> Spontaneous back-to-back DJ sessions around the clock.</li>
-                </ul>
-                <p><strong>Participation Fee — €100 All-inclusive</strong></p>
-                <ul style="padding-inline-start:1.25em;margin:0 0 1em">
-                  <li>Estate rental and accommodation</li>
-                  <li>Professional sound and DJ equipment</li>
-                  <li>Full music and networking programme</li>
-                  <li>BBQ and beer (limited beer supply)</li>
-                </ul>
-                <p><strong>Only 20 places available. Reserve your spot in advance.</strong></p>
-                <p><a href="mailto:leprechaunlabie@gmail.com">leprechaunlabie@gmail.com</a><br>
-                <a href="https://moiglodge.ie" target="_blank" rel="noopener">moiglodge.ie</a></p>
-              </div>
-            </details>
-            <div class="announcement-links">
-              <a class="btn btn-shine" href="mailto:leprechaunlabie@gmail.com?subject=DJ%20CAMP%20Reservation">Reserve Your Spot</a>
-              <a class="btn btn-outline" href="https://moiglodge.ie" target="_blank" rel="noopener">Explore Moig Lodge</a>
+          <div class="announcement-links">
+            <a class="btn btn-shine" href="mailto:leprechaunlabie@gmail.com?subject=DJ%20CAMP%20Reservation">Reserve Spot</a>
+            <a class="btn btn-outline" href="https://moiglodge.ie" target="_blank" rel="noopener">Moig Lodge</a>
+          </div>
+        </div>
+        <!-- Slide-up Curtain -->
+        <div class="announcement-curtain" aria-hidden="true">
+          <div class="announcement-curtain__header">
+            <span class="announcement-curtain__badge">Upcoming Event</span>
+            <button type="button" class="announcement-curtain__close" data-curtain-close aria-label="Close details">&times;</button>
+          </div>
+          <div class="announcement-curtain__body">
+            <h4 class="announcement-curtain__title">DJ CAMP — Private Countryside Retreat for DJs &amp; Music Producers</h4>
+            <p class="announcement-curtain__date">3–4 January 2027 · Moig Lodge, Shanagolden, Co. Limerick</p>
+            <div class="announcement-curtain__text">
+              <p><strong>The Format</strong><br>48 hours of total immersion in music, networking and knowledge sharing within a private community of DJs and music producers. Strictly limited to 20 participants.</p>
+              <p><strong>Location &amp; Sound</strong><br>Set in West Limerick, Moig Lodge is a spacious renovated estate with 7 bedrooms, comfortable accommodation for 20 guests, a private on-site bar and a dedicated dance hall with Electro-Voice ETX PA system and club-standard DJ gear.</p>
+              <p><strong>Program &amp; Goals</strong></p>
+              <ul style="padding-inline-start:1.2em;margin:0 0 .65rem">
+                <li><strong>Demo Listening Sessions:</strong> Present works-in-progress, unreleased tracks and mixes.</li>
+                <li><strong>Networking &amp; Experience:</strong> Exchange ideas, bookings and production techniques.</li>
+                <li><strong>Open B2B Sets:</strong> Spontaneous back-to-back DJ sessions around the clock.</li>
+              </ul>
+              <p><strong>Participation Fee — €100 All-inclusive</strong> (estate rental, sound &amp; DJ gear, full programme, BBQ and beer). Only 20 places available.</p>
+              <p><a href="mailto:leprechaunlabie@gmail.com">leprechaunlabie@gmail.com</a> · <a href="https://moiglodge.ie" target="_blank" rel="noopener">moiglodge.ie</a></p>
             </div>
+          </div>
+          <div class="announcement-curtain__footer">
+            <a class="btn btn-shine" href="mailto:leprechaunlabie@gmail.com?subject=DJ%20CAMP%20Reservation">Reserve Spot</a>
+            <button type="button" class="announcement-curtain__back" data-curtain-close>Poster</button>
           </div>
         </div>
       </article>
@@ -123,27 +115,34 @@
       <article id="announcements" class="announcement-card" aria-labelledby="announcementTitle">
         <div class="announcement-poster-wrap">
           <img class="announcement-poster" id="announcementPoster" src="images/logo-new.png" width="800" height="1000" alt="Event Poster" loading="lazy">
+          <span class="announcement-date-pill" id="announcementDatePill">20 Feb 2027 · Newcastle West</span>
         </div>
         <div class="announcement-info">
-          <div class="announcement-badge-row">
-            <span class="announcement-badge" id="announcementBadge">Upcoming Event</span>
-            <span class="announcement-date" id="announcementDate">Saturday, 20 February 2027 · Newcastle West</span>
+          <div class="announcement-foot-head">
+            <h3 class="announcement-title" id="announcementTitle">Sound Odyssey — Live Electronic Journey</h3>
+            <button type="button" class="announcement-curtain-btn" id="announcementDetailsBtn" data-curtain-open aria-expanded="false">Details ▲</button>
           </div>
-          <h3 class="announcement-title" id="announcementTitle">Sound Odyssey — Live Electronic Journey</h3>
-          <div class="announcement-body">
-            <details class="announcement-details" id="announcementDetails">
-              <summary class="announcement-more">
-                <span class="announcement-more__text">Learn more</span>
-                <svg class="announcement-more__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </summary>
-              <div class="announcement-text" id="announcementText">
-                <p>Join us this February in Newcastle West for an immersive electronic night. Underground techno, psy sounds, and breakbeat energy — no mainstream, no radio pop, no covers. Loud, honest Martin Audio sound and laser show.</p>
-              </div>
-            </details>
-            <div class="announcement-links" id="announcementLinks">
-              <a class="btn btn-shine" href="https://wa.me/353899752408?text=Hi!%20I'd%20like%20to%20reserve%20tickets%20for%20Sound%20Odyssey%202027." target="_blank" rel="noopener">Get Tickets / RSVP</a>
-              <a class="btn btn-outline" href="#contact">Discuss Sponsorship</a>
+          <div class="announcement-links" id="announcementLinks">
+            <a class="btn btn-shine" href="https://wa.me/353899752408?text=Hi!%20I'd%20like%20to%20reserve%20tickets%20for%20Sound%20Odyssey%202027." target="_blank" rel="noopener">Get Tickets / RSVP</a>
+            <a class="btn btn-outline" href="#contact">Discuss Sponsorship</a>
+          </div>
+        </div>
+        <!-- Slide-up Curtain -->
+        <div class="announcement-curtain" aria-hidden="true">
+          <div class="announcement-curtain__header">
+            <span class="announcement-curtain__badge" id="announcementBadge">Upcoming Event</span>
+            <button type="button" class="announcement-curtain__close" data-curtain-close aria-label="Close details">&times;</button>
+          </div>
+          <div class="announcement-curtain__body">
+            <h4 class="announcement-curtain__title" id="announcementCurtainTitle">Sound Odyssey — Live Electronic Journey</h4>
+            <p class="announcement-curtain__date" id="announcementDate">Saturday, 20 February 2027 · Newcastle West</p>
+            <div class="announcement-curtain__text" id="announcementText">
+              <p>Join us this February in Newcastle West for an immersive electronic night. Underground techno, psy sounds, and breakbeat energy — no mainstream, no radio pop, no covers. Loud, honest Martin Audio sound and laser show.</p>
             </div>
+          </div>
+          <div class="announcement-curtain__footer" id="announcementCurtainFooter">
+            <a class="btn btn-shine" href="https://wa.me/353899752408?text=Hi!%20I'd%20like%20to%20reserve%20tickets%20for%20Sound%20Odyssey%202027." target="_blank" rel="noopener">Get Tickets / RSVP</a>
+            <button type="button" class="announcement-curtain__back" data-curtain-close>Poster</button>
           </div>
         </div>
       </article>
@@ -1167,16 +1166,39 @@
     tabSetup.addEventListener('click', () => openTab('setup'));
   })();
 
-  // Upcoming Events "Learn more" / "Show less" toggle label sync
-  document.querySelectorAll('.announcement-details').forEach(details => {
-    const label = details.querySelector('.announcement-more__text');
-    if (label) {
-      details.addEventListener('toggle', () => {
-        label.textContent = details.open ? 'Show less' : 'Learn more';
-      });
+  // Upcoming Events Cinema Curtain toggle (delegated so dynamically rendered cards work automatically)
+  (function initEventCurtains() {
+    const grid = document.getElementById('eventsGrid');
+    if (!grid) return;
+
+    function setCurtain(card, open) {
+      if (!card) return;
+      card.classList.toggle('is-curtain-open', open);
+      const curtain = card.querySelector('.announcement-curtain');
+      if (curtain) curtain.setAttribute('aria-hidden', open ? 'false' : 'true');
+      const openBtn = card.querySelector('[data-curtain-open]');
+      if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-  });
+
+    grid.addEventListener('click', e => {
+      const openTrigger = e.target.closest('[data-curtain-open]');
+      if (openTrigger) {
+        setCurtain(openTrigger.closest('.announcement-card'), true);
+        return;
+      }
+      const closeTrigger = e.target.closest('[data-curtain-close]');
+      if (closeTrigger) {
+        setCurtain(closeTrigger.closest('.announcement-card'), false);
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        grid.querySelectorAll('.announcement-card.is-curtain-open').forEach(card => setCurtain(card, false));
+      }
+    });
+  })();
 </script>
-<script src="js/site-data.js?v=11"></script>
+<script src="js/site-data.js?v=12"></script>
 </body>
 </html>

@@ -17,6 +17,12 @@
 
   const MAX_ANNOUNCEMENTS = 4;
 
+  function shortDateLabel(dateStr, badgeStr) {
+    if (!dateStr || !dateStr.trim()) return badgeStr || 'Upcoming Event';
+    const firstPart = dateStr.split('·')[0].trim();
+    return firstPart || dateStr.trim();
+  }
+
   function renderAnnouncementCard(item, idx) {
     const article = document.createElement('article');
     article.className = 'announcement-card';
@@ -25,61 +31,64 @@
     article.setAttribute('aria-labelledby', titleId);
 
     const hasPoster = !!(item.posterUrl && item.posterUrl.trim());
+    const pillText = shortDateLabel(item.date, item.badge);
     const posterHtml = hasPoster
       ? `<div class="announcement-poster-wrap">
           <img class="announcement-poster" src="${escapeHtml(item.posterUrl)}" width="800" height="1000" alt="${escapeHtml(item.title || 'Event Poster')}" loading="lazy">
+          ${pillText ? `<span class="announcement-date-pill">${escapeHtml(pillText)}</span>` : ''}
         </div>`
-      : '';
+      : `<div class="announcement-poster-wrap">
+          ${pillText ? `<span class="announcement-date-pill">${escapeHtml(pillText)}</span>` : ''}
+        </div>`;
 
     const hasText = !!(item.text && item.text.trim());
     const paragraphsHtml = hasText
       ? item.text.split(/\n\n+/).filter(p => p.trim()).map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')
       : '';
 
-    const detailsHtml = hasText
-      ? `<details class="announcement-details">
-          <summary class="announcement-more">
-            <span class="announcement-more__text">Learn more</span>
-            <svg class="announcement-more__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </summary>
-          <div class="announcement-text">${paragraphsHtml}</div>
-        </details>`
-      : '';
-
     const links = Array.isArray(item.links) ? item.links.filter(l => l && (l.label || l.url)) : [];
     const linksHtml = links.length > 0
-      ? `<div class="announcement-links">${links.map(link => {
+      ? links.slice(0, 2).map(link => {
           const cls = link.primary ? 'btn btn-shine' : 'btn btn-outline';
           const target = link.url && link.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
           return `<a class="${cls}" href="${escapeHtml(link.url || '#')}"${target}>${escapeHtml(link.label || 'Details')}</a>`;
-        }).join('')}</div>`
+        }).join('')
       : '';
 
-    const bodyHtml = (detailsHtml || linksHtml)
-      ? `<div class="announcement-body">${detailsHtml}${linksHtml}</div>`
+    const primaryLink = links.find(l => l.primary) || links[0];
+    const primaryBtnHtml = primaryLink
+      ? `<a class="btn btn-shine" href="${escapeHtml(primaryLink.url || '#')}"${primaryLink.url && primaryLink.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${escapeHtml(primaryLink.label || 'Details')}</a>`
+      : '';
+
+    const detailsBtnHtml = (hasText || (item.date && item.date.length > 28) || (item.title && item.title.length > 26))
+      ? `<button type="button" class="announcement-curtain-btn" data-curtain-open aria-expanded="false">Details ▲</button>`
       : '';
 
     article.innerHTML = `
       ${posterHtml}
       <div class="announcement-info">
-        <div class="announcement-badge-row">
-          ${item.badge ? `<span class="announcement-badge">${escapeHtml(item.badge)}</span>` : ''}
-          ${item.date ? `<span class="announcement-date">${escapeHtml(item.date)}</span>` : ''}
+        <div class="announcement-foot-head">
+          <h3 class="announcement-title" id="${titleId}">${escapeHtml(item.title || 'Upcoming Event')}</h3>
+          ${detailsBtnHtml}
         </div>
-        <h3 class="announcement-title" id="${titleId}">${escapeHtml(item.title || 'Upcoming Event')}</h3>
-        ${bodyHtml}
+        <div class="announcement-links">${linksHtml}</div>
+      </div>
+      <div class="announcement-curtain" aria-hidden="true">
+        <div class="announcement-curtain__header">
+          <span class="announcement-curtain__badge">${escapeHtml(item.badge || 'Upcoming Event')}</span>
+          <button type="button" class="announcement-curtain__close" data-curtain-close aria-label="Close details">&times;</button>
+        </div>
+        <div class="announcement-curtain__body">
+          <h4 class="announcement-curtain__title">${escapeHtml(item.title || 'Upcoming Event')}</h4>
+          ${item.date ? `<p class="announcement-curtain__date">${escapeHtml(item.date)}</p>` : ''}
+          <div class="announcement-curtain__text">${paragraphsHtml}</div>
+        </div>
+        <div class="announcement-curtain__footer">
+          ${primaryBtnHtml}
+          <button type="button" class="announcement-curtain__back" data-curtain-close>Poster</button>
+        </div>
       </div>
     `;
-
-    const detailsEl = article.querySelector('.announcement-details');
-    if (detailsEl) {
-      const label = detailsEl.querySelector('.announcement-more__text');
-      if (label) {
-        detailsEl.addEventListener('toggle', () => {
-          label.textContent = detailsEl.open ? 'Show less' : 'Learn more';
-        });
-      }
-    }
 
     return article;
   }
@@ -129,41 +138,50 @@
     const date = document.getElementById('announcementDate');
     if (date && announcement.date) date.textContent = announcement.date;
 
+    const datePill = document.getElementById('announcementDatePill');
+    if (datePill) {
+      datePill.textContent = shortDateLabel(announcement.date, announcement.badge);
+    }
+
     const title = document.getElementById('announcementTitle');
     if (title && announcement.title) title.textContent = announcement.title;
 
+    const curtainTitle = document.getElementById('announcementCurtainTitle');
+    if (curtainTitle && announcement.title) curtainTitle.textContent = announcement.title;
+
     const textContainer = document.getElementById('announcementText');
-    const detailsWrap = document.getElementById('announcementDetails');
+    const detailsBtn = document.getElementById('announcementDetailsBtn');
     if (textContainer) {
       if (announcement.text && announcement.text.trim()) {
         const paragraphs = announcement.text.split(/\n\n+/).filter(p => p.trim());
         textContainer.innerHTML = paragraphs.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('');
-        if (detailsWrap) detailsWrap.style.display = '';
+        if (detailsBtn) detailsBtn.style.display = '';
       } else {
         textContainer.innerHTML = '';
-        if (detailsWrap) detailsWrap.style.display = 'none';
       }
     }
 
     const poster = document.getElementById('announcementPoster');
-    const posterWrap = poster ? poster.closest('.announcement-poster-wrap') : null;
-    if (poster && posterWrap) {
-      if (announcement.posterUrl) {
-        poster.src = announcement.posterUrl;
-        poster.alt = announcement.title || 'Event Poster';
-        posterWrap.style.display = '';
-      } else {
-        posterWrap.style.display = 'none';
-      }
+    if (poster && announcement.posterUrl) {
+      poster.src = announcement.posterUrl;
+      poster.alt = announcement.title || 'Event Poster';
     }
 
     const linksContainer = document.getElementById('announcementLinks');
-    if (linksContainer && Array.isArray(announcement.links) && announcement.links.length > 0) {
-      linksContainer.innerHTML = announcement.links.map(link => {
-        const cls = link.primary ? 'btn btn-shine' : 'btn btn-outline';
-        const target = link.url && link.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
-        return `<a class="${cls}" href="${escapeHtml(link.url)}"${target}>${escapeHtml(link.label)}</a>`;
-      }).join('');
+    const curtainFooter = document.getElementById('announcementCurtainFooter');
+    if (Array.isArray(announcement.links) && announcement.links.length > 0) {
+      if (linksContainer) {
+        linksContainer.innerHTML = announcement.links.slice(0, 2).map(link => {
+          const cls = link.primary ? 'btn btn-shine' : 'btn btn-outline';
+          const target = link.url && link.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+          return `<a class="${cls}" href="${escapeHtml(link.url)}"${target}>${escapeHtml(link.label)}</a>`;
+        }).join('');
+      }
+      if (curtainFooter) {
+        const primary = announcement.links.find(l => l.primary) || announcement.links[0];
+        const target = primary.url && primary.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+        curtainFooter.innerHTML = `<a class="btn btn-shine" href="${escapeHtml(primary.url)}"${target}>${escapeHtml(primary.label)}</a><button type="button" class="announcement-curtain__back" data-curtain-close>Poster</button>`;
+      }
     }
   }
 
