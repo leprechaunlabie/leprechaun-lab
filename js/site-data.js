@@ -36,13 +36,20 @@
     if (title && announcement.title) title.textContent = announcement.title;
 
     const textContainer = document.getElementById('announcementText');
-    if (textContainer && announcement.text) {
-      const paragraphs = announcement.text.split('\n\n').filter(p => p.trim());
-      textContainer.innerHTML = paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+    const detailsWrap = document.getElementById('announcementDetails');
+    if (textContainer) {
+      if (announcement.text && announcement.text.trim()) {
+        const paragraphs = announcement.text.split(/\n\n+/).filter(p => p.trim());
+        textContainer.innerHTML = paragraphs.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('');
+        if (detailsWrap) detailsWrap.style.display = '';
+      } else {
+        textContainer.innerHTML = '';
+        if (detailsWrap) detailsWrap.style.display = 'none';
+      }
     }
 
     const poster = document.getElementById('announcementPoster');
-    const posterWrap = document.querySelector('.announcement-poster-wrap');
+    const posterWrap = poster ? poster.closest('.announcement-poster-wrap') : null;
     if (poster && posterWrap) {
       if (announcement.posterUrl) {
         poster.src = announcement.posterUrl;
