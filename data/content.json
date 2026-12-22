@@ -325,19 +325,6 @@
       "isPlaceholder": false
     },
     {
-      "id": "sponsor-slot-2",
-      "name": "SinBin Events",
-      "badge": "Official Partner",
-      "stars": "",
-      "tag": "SinBin Events, Ballyvoreen, Cappamore, Limerick.",
-      "role": "Stage, sound, and creative collaborations",
-      "website": "https://sinbinevents.ie/",
-      "logo": "data:image/webp;base64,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",
-      "ctaText": "",
-      "ctaUrl": "",
-      "isPlaceholder": false
-    },
-    {
       "id": "sponsor-1797930994633",
       "name": "Adare Woollens",
       "badge": "Official Partner",
@@ -353,6 +340,19 @@
       "stageBgLightness": 5,
       "stageBgHue": 38,
       "stageBgSat": 12,
+      "ctaText": "",
+      "ctaUrl": "",
+      "isPlaceholder": false
+    },
+    {
+      "id": "sponsor-slot-2",
+      "name": "SinBin Events",
+      "badge": "Official Partner",
+      "stars": "",
+      "tag": "SinBin Events, Ballyvoreen, Cappamore, Limerick.",
+      "role": "Stage, sound, and creative collaborations",
+      "website": "https://sinbinevents.ie/",
+      "logo": "data:image/webp;base64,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",
       "ctaText": "",
       "ctaUrl": "",
       "isPlaceholder": false
